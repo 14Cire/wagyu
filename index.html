@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>和牛烧制图解</title>
+<meta name="description" content="五种有出处的和牛烧法，牛排断面随步骤变色，附温度变化、选肉、对照实验、失手诊断、食品安全和参考文献。">
+<meta property="og:title" content="和牛烧制图解">
+<meta property="og:description" content="五种有出处的和牛烧法，牛排断面随步骤变色，附温度变化、选肉、对照实验、失手诊断、食品安全和参考文献。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23b4233c'/%3E%3Cg fill='none' stroke='%23fff4ea' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M10 24c9-7 14 6 23-1s12-7 21-1M8 42c10 7 14-5 23 1s14 5 25-2M24 23c2 8-3 11-1 20M43 21c-3 8 3 13-1 21'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@900&display=swap">
+<style>
+/* 白瓷砖厨房、和牛红门帘、铁、木札；紫色取自肉上的检印，只用在操作、编号和标注上 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#181a1b);--ink:light-dark(#1e1a1a,#f4ece6);--dim:light-dark(#5d5352,#bdb1ab);--line:light-dark(#e2d8d5,#3b3735);--wash:light-dark(#fcefec,#2c2123);
+  --red:light-dark(#b4233c,#9c2137);--redink:light-dark(#a51e36,#ff97a4);--ivory:#fff4ea;--iron:light-dark(#20272a,#0f1315);--vio:light-dark(#4a35a8,#bdb0ff);--viof:light-dark(#3f2d94,#33257c);--onvio:light-dark(#ffffff,#17122e);
+  --wood:light-dark(#e8c793,#8d6c42);--woodink:light-dark(#2a1b10,#fff4ea);--label:light-dark(#ffffff,#1f2224);
+  --sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}button,input{font:inherit;color:inherit}canvas{display:block;width:100%}
+h2{font:900 clamp(27px,3.6vw,42px)/1.25 var(--serif);word-break:keep-all;overflow-wrap:anywhere}h3{font-size:19px;line-height:1.4}
+.band{padding:clamp(40px,6vw,76px) max(16px,calc((100% - 1200px)/2),4vw)}.lead{color:var(--dim);max-width:44em;margin-top:12px}
+a{color:var(--vio)}a.r{padding:1px 6px;margin:0 2px;border-radius:9px;font-size:13px;text-decoration:none;color:var(--vio);background:color-mix(in srgb,var(--vio) 13%,transparent);font-weight:500;vertical-align:1.5px;white-space:nowrap}
+a.r:hover{background:var(--vio);color:var(--onvio)}:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.lintel{background:var(--iron);color:var(--ivory);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 max(8px,3vw);height:46px;align-items:center}
+.lintel::-webkit-scrollbar{display:none}.lintel a{flex:none;color:inherit;text-decoration:none;font-size:15px;padding:0 13px;line-height:46px;opacity:.86}.lintel a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.kitchen{position:relative;overflow:clip}
+h1{position:absolute;z-index:2;inset:0 0 auto;display:flex;gap:3px;height:clamp(50px,6.4vw,82px)}
+h1 span{flex:1;display:grid;place-items:center;background:var(--red);color:var(--ivory);font:900 clamp(27px,4vw,50px)/1 var(--serif);border-radius:0 0 3px 3px;padding-bottom:2px}
+#stage{height:clamp(384px,38vw + 214px,560px);background:light-dark(#f6f8f7,#2b3134)}
+.fuda{position:absolute;z-index:2;top:calc(clamp(50px,6.4vw,82px) + 16px);left:max(10px,3vw);display:flex;gap:6px;padding-top:7px;border-top:3px solid var(--iron)}
+.fuda button{width:46px;height:104px;border:0;border-radius:3px;background:var(--wood);color:var(--woodink);font-weight:700;font-size:19px;line-height:1;writing-mode:vertical-rl;letter-spacing:4px;padding:0;cursor:pointer;transition:transform .2s;box-shadow:inset 0 -5px 0 rgba(90,50,10,.16)}
+.fuda button:hover{transform:translateY(3px)}.fuda button[aria-pressed=true]{background:var(--red);color:var(--ivory);transform:translateY(9px)}
+#meter{position:absolute;z-index:2;top:calc(clamp(50px,6.4vw,82px) + 16px);right:max(10px,3vw);display:flex;background:var(--iron);color:var(--ivory);border-radius:8px;padding:10px 4px;border:1px solid light-dark(#20272a,#39434a)}
+#meter div{padding:0 14px;min-width:96px}#meter div+div{border-left:1px solid #4a555b}#meter span{display:block;font-size:13px;line-height:1.3;opacity:.82}#meter b{font-size:31px;line-height:1.15;font-variant-numeric:tabular-nums;font-weight:700}#meter b.long{font-size:20px}#meter i{font-style:normal;font-size:14px;margin-left:2px;opacity:.82}
+#calls span{position:absolute;z-index:1;font-size:15px;line-height:1.35;font-weight:500;padding:2px 8px;border-radius:4px;background:light-dark(rgba(255,255,255,.92),rgba(24,28,30,.88));color:var(--ink);max-width:14em}
+#calls .s0{left:max(calc(50% - 440px),4%)}#calls .s1{left:50%;transform:translateX(-50%)}#calls .s2{right:max(calc(50% - 440px),4%)}
+#calls span{bottom:var(--cy,250px)}
+@media(min-width:1100px){#stage{height:clamp(470px,58vh + 24px,560px)}#calls .s0{left:max(calc(50% - 440px),316px)}#calls .s2{right:max(calc(50% - 440px),350px)}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px max(12px,3vw);background:var(--iron);color:var(--ivory)}
+.ctl button{min-height:44px;border:1px solid #59646a;background:transparent;border-radius:6px;padding:0 15px;font-size:15px;cursor:pointer;color:inherit}.ctl button:hover{border-color:var(--ivory)}
+.ctl button[aria-pressed=true]{background:var(--ivory);color:#20272a;border-color:var(--ivory)}#play{background:var(--red);border-color:var(--red);font-weight:700;min-width:112px}.ctl .sp{flex:1}
+#tl{display:flex;gap:3px;background:var(--iron);padding:8px max(12px,3vw) 0}
+#tl button{position:relative;flex:1;height:44px;border:0;padding:0 8px;background:#3a454a;color:var(--ivory);font-size:13px;line-height:1.25;text-align:left;cursor:pointer;overflow:hidden;border-radius:3px}
+#tl i{position:absolute;inset:0 auto 0 0;width:0;background:var(--red)}#tl span{position:relative;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#tl button[aria-current]{outline:2px solid var(--ivory);outline-offset:-2px}#tl .n{display:none}
+#track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-bottom:1px solid var(--line);scrollbar-width:thin}
+#track article{flex:0 0 min(404px,88vw);scroll-snap-align:start;padding:24px 22px 28px;border-right:1px solid var(--line);cursor:pointer}
+#track article.on{background:var(--wash)}#track h3{font-size:22px;line-height:1.35;font-weight:700}#track .k{display:flex;flex-wrap:wrap;gap:4px 22px;margin:10px 0 12px}#track .k div{line-height:1.3}#track .k b{display:block;font:900 27px/1.25 var(--serif);color:var(--redink)}#track .k span{font-size:14px;color:var(--dim)}
+#track dl{margin-top:12px;display:grid;gap:7px}#track dl div{display:grid;grid-template-columns:32px 1fr;gap:9px;font-size:15px;line-height:1.6}#track dt{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--vio);color:var(--vio);display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1}
+#track dt.hand{background:var(--vio);color:var(--onvio)}#track dt.why{border-color:var(--dim);color:var(--dim)}#track dt.no{border-color:var(--redink);color:var(--redink)}#track dt.fix{background:var(--redink);border-color:var(--redink);color:var(--bg)}#track .prov dl div{grid-template-columns:44px 1fr}#track .prov dt{width:auto;height:auto;border:0;color:var(--dim);display:block;font-weight:500;font-size:15px;line-height:1.6}
+#track .prov p{margin-top:10px}#track small{display:block;margin-top:12px;font-size:14px;line-height:1.6;color:var(--dim)}
+.steps-nav{display:flex;gap:10px;align-items:center;padding:14px max(12px,3vw) 18px;color:var(--dim);font-size:14px}.steps-nav button{flex:none;white-space:nowrap;min-height:44px;padding:0 18px;border:1.5px solid var(--vio);color:var(--vio);background:transparent;border-radius:6px;font-weight:700;font-size:15px;cursor:pointer}.steps-nav button:disabled{opacity:.35;cursor:default}.steps-nav p{margin-left:auto;max-width:52em;line-height:1.55}
+@media(max-width:760px){#meter{flex-direction:column;padding:6px 0;gap:3px}#meter div{padding:0 11px;min-width:106px;display:grid;grid-template-columns:1fr auto auto;align-items:baseline}#meter div+div{border-left:0}#meter b{font-size:20px}#meter b.long{font-size:15px}#tl button{padding:0 5px}}
+@media(max-width:640px){#tl .t{display:none}#tl .n{display:block;text-align:center}#tl button{padding:0;text-align:center}}
+@media(max-width:600px){.fuda{gap:4px}.fuda button{width:41px;height:88px;font-size:17px;letter-spacing:2px}#meter div{padding:0 9px;min-width:104px}#calls span{font-size:13px;padding:1px 5px;max-width:9.5em}#calls .s0{left:8px}#calls .s2{right:8px}.ctl{gap:8px}.ctl button{padding:0 11px}.ctl .sp{display:none}#play{min-width:92px}.steps-nav{flex-wrap:wrap}.steps-nav button{flex:1}}
+</style>
+<nav class="lintel" aria-label="目录"><a href="#temp">温度变化</a><a href="#choose">选肉</a><a href="#compare">对照实验</a><a href="#fix">失手诊断</a><a href="#safety">食品安全</a><a href="#refs">参考文献</a></nav>
+<main>
+<section class="kitchen" id="cook" aria-label="五种烧法的分步演示">
+  <h1 aria-label="和牛烧制图解"><span aria-hidden="true">和</span><span aria-hidden="true">牛</span><span aria-hidden="true">烧</span><span aria-hidden="true">制</span><span aria-hidden="true">图</span><span aria-hidden="true">解</span></h1>
+  <div class="fuda" role="group" aria-label="选择烧法"></div>
+  <div id="meter" aria-label="当前读数"></div>
+  <canvas id="stage" role="img" aria-label="牛排切开的断面，随步骤变色"></canvas>
+  <div id="calls" aria-hidden="true"></div>
+  <div id="tl" role="group" aria-label="步骤进度"></div>
+  <div class="ctl"><button id="play">播放全程</button><button id="real" aria-pressed="false">实时跟做</button><span class="sp"></span><button id="heat" aria-pressed="false">温度图</button><button id="snd" aria-pressed="false">声音</button></div>
+</section>
+<section aria-label="步骤说明">
+  <div id="track" tabindex="0" aria-label="步骤卡片，可以左右滑动"></div>
+  <div class="steps-nav"><button id="prev">上一步</button><button id="next">下一步</button><p>手是手法，看、听、闻、触是食材的变化，因是原因，忌是别做，救是补救。数字编号对应文末文献，没有编号的是通行厨艺经验。读数来自传热模型，做菜时以温度计为准。</p></div>
+</section>
+
+<style>
+#temp{background:var(--iron);color:var(--ivory)}#temp .lead{color:#d5cbc4}#temp a.r{color:#cfc5ff;background:rgba(189,176,255,.2)}
+#ruler{position:relative;margin-top:30px;--lab:236px}#ruler .strip{margin-left:var(--lab);position:relative}#ruler canvas{height:112px;border-radius:14px 6px 6px 14px}
+#ruler .ax{position:relative;height:30px;margin-left:var(--lab);font-size:13px;font-variant-numeric:tabular-nums}#ruler .ax span{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap}#ruler .ax span:first-child{transform:none}#ruler .ax span:last-child{transform:translateX(-100%)}
+#ruler h3{font-size:15px;font-weight:700;color:#ffb3bd;margin:16px 0 4px}
+.row{display:grid;grid-template-columns:var(--lab) 1fr;align-items:center;min-height:30px;font-size:15px;line-height:1.35;opacity:.62;transition:opacity .15s}.row.hit{opacity:1}.row>span{padding-right:14px}.row .bar{position:relative;height:22px;background:linear-gradient(#ffffff14,#ffffff14) center/100% 1px no-repeat}.row .bar i{position:absolute;top:3px;height:16px;border-radius:3px;background:#f1ddcb}.row .bar em{position:absolute;top:1px;font-style:normal;font-size:13px;white-space:nowrap;padding:0 7px}
+.row.v .bar i{background:#a897ff}.row.y .bar i{background:#e9ab45}
+#cur{position:absolute;top:-8px;bottom:0;width:2px;background:#fff;pointer-events:none;z-index:2}#cur b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#fff;color:#20272a;font-size:15px;line-height:26px;padding:0 9px;border-radius:4px;white-space:nowrap}
+#tr{position:absolute;inset:-34px -10px auto calc(var(--lab) - 10px);height:146px;width:calc(100% - var(--lab) + 20px);margin:0;opacity:0;cursor:ew-resize;z-index:3}#tr:focus-visible~.strip canvas{outline:3px solid #cfc5ff;outline-offset:3px}
+#now{margin-top:22px;padding-top:16px;border-top:1px solid #4a555b;min-height:4.6em;font-size:17px}#now b{font:900 24px/1.4 var(--serif)}
+.loss{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 56px;margin-top:44px;align-items:center}.loss h3{font:900 25px/1.4 var(--serif)}.loss p{color:#d5cbc4;margin-top:10px;font-size:15px}
+.loss .l{display:grid;grid-template-columns:56px 1fr;align-items:center;height:42px;font-variant-numeric:tabular-nums}.loss .l div{position:relative;height:24px;border-left:1px solid #6b767b}.loss .l u{position:absolute;left:0;top:11px;height:2px;background:#6b767b}.loss .l i{position:absolute;top:0;bottom:0;background:#f1ddcb;border-radius:4px}.loss .l em{position:absolute;font-style:normal;font-size:15px;line-height:24px;padding-left:9px;white-space:nowrap}
+@media(max-width:760px){#ruler{--lab:0px}#ruler .ax .x170{display:none}#cur{height:92px!important}.row{grid-template-columns:1fr;margin-bottom:5px}.row>span{font-size:14px}#ruler canvas{height:84px}#tr{height:118px}.loss{grid-template-columns:1fr}}
+</style>
+<section class="band" id="temp">
+  <h2>温度每高几度，肉就换一个样子</h2>
+  <p class="lead">拖动肉条上的竖线。左边四分之三是肉的内部（0–100 °C），右边是贴锅的表面（100–240 °C）。</p>
+  <div id="ruler"><input type="range" id="tr" min="0" max="1000" value="426" aria-label="温度"><div class="strip"><canvas id="meatbar" aria-hidden="true"></canvas><div id="cur"><b>56 °C</b></div></div><div class="ax"></div><div id="rows"></div></div>
+  <div id="now" aria-live="polite"></div>
+  <div class="loss"><div><h3>从 50 °C 到 70 °C，每升 10 °C 多流失约一成汁水</h3><p>这是三种瘦牛肉的加热失重，到温后再保持 30 分钟。&#8288;<a class="r" href="#ref-10">10</a> 和牛脂肪多，失重会小一些：脂肪超过约 28% 以后，失重明显下降。&#8288;<a class="r" href="#ref-13">13</a></p></div><div id="lossbars" role="img" aria-label="加热失重：50 度 7 到 11%，60 度 17 到 21%，70 度 29 到 32%，80 度 34 到 40%"></div></div>
+</section>
+
+<style>
+#choose{position:relative;padding-block:clamp(40px,6vw,80px);isolation:isolate}#marb{position:absolute;inset:0;height:100%;z-index:-1}
+.tag{background:var(--label);padding:clamp(20px,3vw,36px);border-radius:4px;max-width:600px}.tag .big{display:flex;align-items:baseline;gap:12px;margin-top:14px}.tag .big b{font:900 clamp(54px,8vw,84px)/1 var(--serif);color:var(--redink);font-variant-numeric:tabular-nums}
+input.sl{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:transparent;margin:6px 0 0;cursor:pointer}input.sl::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--red),light-dark(#f3d3cd,#6b4a4a))}input.sl::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--red),#f3d3cd)}
+input.sl::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--vio);border:3px solid var(--label)}input.sl::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--vio);border:3px solid var(--label)}
+.marks{position:relative;height:40px;font-size:13px;line-height:1.35;color:var(--dim)}.marks span{position:absolute;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.cuts{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px 60px}.cuts table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px}.cuts th{font-weight:500;color:var(--dim);font-size:14px;padding:8px 2px;border-bottom:1.5px solid var(--ink)}.cuts td{padding:10px 2px;text-align:center;border-bottom:1px solid var(--line)}.cuts td:first-child,.cuts th:first-child{text-align:left;font-weight:700;color:var(--ink)}.cuts td i{display:inline-block;width:15px;height:15px;border-radius:50%;background:var(--red);vertical-align:-2px}
+.facts{display:grid;gap:16px;margin-top:18px}.facts b{font:900 25px/1.35 var(--serif);color:var(--redink);display:block}
+@media(max-width:860px){.cuts{grid-template-columns:1fr}}
+</style>
+<section class="band" id="choose">
+  <canvas id="marb" aria-hidden="true"></canvas>
+  <div class="tag"><h2>脂肪越多越嫩，也越该切小份</h2>
+    <div class="big"><b id="fv">42%</b><span>肌内脂肪</span></div>
+    <input class="sl" type="range" id="fat" min="5" max="55" value="42" aria-label="肌内脂肪比例"><div class="marks" id="fm"></div>
+    <p id="ft"></p></div>
+</section>
+<section class="band cuts">
+  <div><h2>部位决定烧法</h2><p class="lead">日本食品海外推广中心（JFOODO）与日本畜产物输出促进协会（J-LEC）给出的推荐做法。&#8288;<a class="r" href="#ref-21">21</a></p><table id="cuttab"></table></div>
+  <div><h2>厚度决定难度</h2><div class="facts"><p><b>1 cm</b>专业的煎肉厨师也嫌难煎。&#8288;<a class="r" href="#ref-22">22</a></p><p><b>1.3–1.9 cm</b>日本和牛牛排通常只有约 1.3 cm 厚，美国测试厨房的做法用 1.9 cm。&#8288;<a class="r" href="#ref-1">1</a></p><p><b>2 cm 起</b>松浦達也给家庭煎牛排的最低厚度。&#8288;<a class="r" href="#ref-22">22</a></p><p><b>3 cm</b>野﨑洋光的「煎煮歇」用这个厚度。&#8288;<a class="r" href="#ref-3">3</a></p></div></div>
+</section>
+
+<style>
+#compare{background:var(--wash)}.lab{display:grid;gap:clamp(34px,5vw,60px);margin-top:34px}.exp h3{font:900 clamp(20px,2.4vw,27px)/1.4 var(--serif)}.exp>p{max-width:46em;margin-top:6px;color:var(--dim)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 34px;margin-top:16px;align-items:start}.pair.tri{gap:22px clamp(16px,2.6vw,34px)}@media(min-width:601px){.pair.tri{grid-template-columns:repeat(3,minmax(0,1fr))}}.pair canvas{height:auto}.pair figcaption{margin-top:9px;display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;font-size:15px}.pair figcaption b{font-size:17px}.pair figcaption span{color:var(--dim)}
+#fixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;margin-top:32px}#fixes article:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px;align-items:center;padding-bottom:34px;border-bottom:1px solid var(--line)}#fixes article:first-child h3{font:900 25px/1.4 var(--serif)}#fixes canvas{height:auto;margin-bottom:12px}#fixes p{font-size:15px;margin-top:5px}#fixes p b{font-weight:700;margin-right:7px;color:var(--redink)}@media(max-width:640px){#fixes,#fixes article:first-child{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="compare">
+  <h2>四个常见争论，切开看断面</h2>
+  <p class="lead">下面的断面由同一套传热模型算出：同一口锅，2 cm 厚（第一组除外），脂肪 45%。数字用来比较差别，不代表你家的锅。</p>
+  <div class="lab" id="lab"></div>
+</section>
+<section class="band" id="fix">
+  <h2>看断面，找失手的原因</h2>
+  <p class="lead">切开的第一刀会告诉你哪里出了错。</p>
+  <div id="fixes"></div>
+</section>
+
+<style>
+#safety{background:var(--viof);color:#fff}#safety .lead{color:#dcd6fb}#safety a.r{color:#fff;background:rgba(255,255,255,.2)}
+.safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px 60px;margin-top:30px}.safe .n b{font:900 clamp(42px,6vw,68px)/1.1 var(--serif);display:block;font-variant-numeric:tabular-nums}.safe .n{margin-bottom:22px}.eq{margin-top:12px}.eq div{display:grid;grid-template-columns:58px 1fr;align-items:center;height:32px;font-size:15px;font-variant-numeric:tabular-nums}.eq i{display:inline-block;height:14px;background:#cfc5ff;border-radius:0 3px 3px 0;vertical-align:-2px;margin-right:9px}.safe li{padding:13px 0;border-top:1px solid rgba(255,255,255,.28)}.safe li b{display:block;font-size:17px}
+@media(max-width:760px){.safe{grid-template-columns:1fr}}
+#refs ol{margin-top:26px;columns:2;column-gap:56px}#refs li{break-inside:avoid;display:grid;grid-template-columns:34px 1fr;font-size:15px;line-height:1.6;padding:9px 0;overflow-wrap:anywhere}#refs li>b{color:var(--vio);font-variant-numeric:tabular-nums}#refs li:target{background:var(--wash)}#refs h3{column-span:all;font:900 21px/1.4 var(--serif);margin:22px 0 4px}#refs span{color:var(--dim)}
+@media(max-width:860px){#refs ol{columns:1}}
+footer{background:var(--red);color:var(--ivory)}footer h2{font-size:24px}footer p{max-width:56em;margin-top:10px;font-size:15px}
+</style>
+<section class="band" id="safety">
+  <h2>粉红的中心，低于官方安全线</h2>
+  <p class="lead">前两种牛排在 52–57 °C 离火，静置后中心仍可能不到 63 °C。整块、完好的牛排，细菌主要在表面，煎透表面能降低风险，但风险不是零。下面是两国官方的说法。</p>
+  <div class="safe"><div><div class="n"><b>63 °C</b>并静置至少 3 分钟：美国农业部对整块牛排的最低要求。肉馅要到 71 °C。&#8288;<a class="r" href="#ref-19">19</a></div><div class="n"><b>75 °C，1 分钟</b>日本厚生劳动省的标准，中心温度算数。下面这些组合与它等效。&#8288;<a class="r" href="#ref-18">18</a><div class="eq" id="eq"></div></div></div>
+  <ul><li><b>这些人请吃熟透的</b>老人、孩子、孕妇和免疫力低的人，食物中毒容易变重。&#8288;<a class="r" href="#ref-23">23</a></li><li><b>这些肉必须中心熟透</b>肉馅、拼接肉、注脂肉，以及针刺或刀片嫩化过的肉。细菌可能已经被带进内部。针刺嫩化的牛排，美国农业部同样要求 63 °C 并静置 3 分钟。&#8288;<a class="r" href="#ref-19">19</a></li><li><b>生熟分开</b>夹生肉的夹子、放生肉的盘子，不要再碰熟肉。</li><li><b>温度计比眼睛可靠</b>有些肉没到温度就先变褐，有些到了温度还是粉的。&#8288;<a class="r" href="#ref-11">11</a></li></ul></div>
+</section>
+<section class="band" id="refs"><h2>参考文献</h2><p class="lead">资料查阅日期：2026 年 12 月 24 日。标「摘要」的论文，只核对了摘要里的数字。</p><ol id="reflist"></ol></section>
+</main>
+<footer class="band"><h2>关于图里的断面</h2><p>断面颜色来自二维传热计算，不是照片：热扩散率约 1.2×10⁻⁷ m²/s，与烤肉翻面的数学论文取值一致&#8288;<a class="r" style="color:#fff;background:rgba(255,255,255,.22)" href="#ref-8">8</a>，并用美国测试厨房和 ThermoWorks 发表的时间、温度校准。模型没有计入汁水流动、肉的收缩和锅的冷热不均。焦壳颜色、油量和声音是示意。</p><p>本站独立制作，与文中提到的机构、厨师和品牌没有关系。</p></footer>
+<script>
+/* 二维断面传热模型：x 横向（左侧脂边→右端），y 厚度（面0 在 y=0，面1 在 y=ny-1）
+   含：随脂肪比例变化的导热、100℃ 蒸发前沿、脂肪熔化潜热、锅面接触/空气/煮汁边界、锅体吸热掉温 */
+function makeSim(o){
+  const L=o.L/1e3,W=(o.W||110)/1e3,cap=(o.cap??9)/1e3,f=o.fat??.35;
+  const ny=Math.max(14,Math.round(o.L/(o.L<10?.3:.5))),nx=o.nx||26,dy=L/ny,dx=W/nx,N=nx*ny,dt=o.L<10?.08:.16,La=2.26e6;
+  const A=()=>new Float64Array(N),T=A().fill(o.T0??4),w=A(),w0=A(),k0=A(),rc=A(),lat=A(),k=A(),q=A(),Tm=A().fill(o.T0??4);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const n=j*nx+i,ff=(i+.5)*dx<cap?.88:f;
+    k0[n]=k[n]=(.47*(1-ff)+.19*ff)*(o.kx||1);w[n]=w0[n]=740*(1-ff);rc[n]=3.62e6*(1-ff)+2.1e6*ff;lat[n]=ff*2.37e6;
+  }
+  const psT=new Float64Array(102);for(let t=0;t<102;t++)psT[t]=.6108*Math.exp(17.27*t/(t+237.3));
+  const S={nx,ny,L:o.L,W:o.W||110,cap:o.cap??9,frames:[],meta:[],done:false};
+  const B=[0,0],surf=[o.T0??4,o.T0??4],mid=(ny>>1)*nx+(nx>>1),total=o.segs.reduce((a,s)=>a+s.d,0),ev1=o.every||1;
+  let Tp=o.pan0??25,down=0,t=0,evap=0,si=-1,left=0,s=null,nextF=0,lx=0;
+  const dryAt=side=>{let d=0;for(let m=0;m<ny/2;m++){const n=(side?ny-1-m:m)*nx+(nx>>1);d+=1-w[n]/w0[n];if(w[n]>.97*w0[n])break}return d*dy*1e3};
+  function snap(){
+    const a=new Uint8Array(N),b=new Uint8Array(N);
+    for(let n=0;n<N;n++){a[n]=T[n]>255?255:T[n]+.5;b[n]=Tm[n]>255?255:Tm[n]+.5}
+    let g=0,pk=0;for(let j=0;j<ny;j++){const m=Tm[j*nx+(nx>>1)];if(m>=65)g++;else pk++}
+    S.frames.push([a,b]);let pr=0,pn=0;for(let j=Math.floor(ny/4);j<Math.ceil(ny*3/4);j++){pr+=T[j*nx+(nx>>1)];pn++}
+    S.meta.push({t,Tp,c:T[mid],p:pr/pn,B0:B[0],B1:B[1],down,ev:evap/ev1*1e3,k0:dryAt(0),k1:dryAt(1),s0:surf[0],s1:surf[1],grey:g*dy*1e3,on:s?s.on:''});evap=0;nextF+=ev1;
+  }
+  function one(){
+    if(left<=1e-9){si++;s=o.segs[si];if(!s){snap();S.done=true;return}left=s.d;if(s.flip)down^=1;if(s.face!=null)down=s.face;if(s.pan!=null)Tp=s.pan}
+    if(t>=nextF-1e-9)snap();
+    const h=Math.min(dt,left);left-=h;t+=h;
+    const on=s.on,pan=on==='pan';let qm=0;
+    // y 向导热
+    q.fill(0);
+    for(let j=0,n=0;j<ny-1;j++)for(let i=0;i<nx;i++,n++){const m=n+nx,g=2*k[n]*k[m]/(k[n]+k[m])/(dy*dy)*(T[m]-T[n]);q[n]+=g;q[m]-=g}
+    // x 向导热：低频分裂
+    lx+=h;if(lx>.7){for(let j=0;j<ny;j++)for(let i=0;i<nx-1;i++){const n=j*nx+i,m=n+1,g=2*k[n]*k[m]/(k[n]+k[m])/(dx*dx)*(T[m]-T[n])*lx/h;q[n]+=g;q[m]-=g}lx=0}
+    for(let side=0;side<2;side++){
+      const j=side?ny-1:0,isD=side===down;let ss=0,he,Te,wet=0;
+      if(isD){he=s.h??(pan?o.hc||600:8);Te=pan?Tp:s.Te??25}else{he=s.ht??8;Te=s.Tt??(pan?50:24);wet=s.wet??.16}
+      for(let i=0;i<nx;i++){
+        const n=j*nx+i,r=dy/2/k[n],fl0=(Te-T[n])/(1/he+r);let fl=fl0;ss+=T[n]+fl0*r;
+        if(!isD&&T[n]>25){const e=he*14.4*psT[T[n]>100?100:T[n]|0]*wet*Math.max(s.dry??.4,w[n]/w0[n]);fl-=e}
+        if(isD&&pan)qm+=fl0;
+        q[n]+=fl/dy;
+      }
+      surf[side]=ss/nx;
+      const Ts=surf[side],n=j*nx+(nx>>1),dn=1-w[n]/w0[n];
+      if(Ts>104)B[side]+=(s.bk||1)*h/215*Math.exp((Ts-185)/23)*Math.min(1,dn*1.6);
+    }
+    const hs=s.hs??(pan?16:8),Ts=s.Ts??(pan?95:24);
+    for(let j=0;j<ny;j++){const a=j*nx,b=a+nx-1;q[a]+=hs*(Ts-T[a])/dx;q[b]+=hs*(Ts-T[b])/dx}
+    for(let n=0;n<N;n++){
+      const C=rc[n]-(w0[n]-w[n])*3760+(T[n]>5&&T[n]<40?lat[n]:0);
+      let x=T[n]+q[n]*h/C;
+      if(x>100&&w[n]>0){let m=(x-100)*C/La;if(m>w[n])m=w[n];w[n]-=m;evap+=m*dy*dx/W;x-=m*La/C;k[n]=k0[n]*(1-.45*(1-w[n]/w0[n]))}
+      T[n]=x;if(x>Tm[n])Tm[n]=x;
+    }
+    if(pan)Tp+=h*((s.heat??22)*1e3-qm/nx-45*(Tp-25))/(o.Cp||42e3);
+  }
+  S.total=total;S.run=ms=>{const e=ms?performance.now()+ms:Infinity;let c=0;while(!S.done){one();if(ms&&(++c&15)===0&&performance.now()>e)break}return S};
+  return S;
+}
+</script>
+<script>
+/* ---------- 大理石纹与断面着色 ---------- */
+const clamp=(x,a,b)=>x<a?a:x>b?b:x,mix=(a,b,t)=>a+(b-a)*t,smooth=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// 二维梯度噪声
+function noise2(seed){
+  const r=rng(seed),P=new Uint8Array(512),gx=new Float32Array(256),gy=new Float32Array(256);
+  for(let i=0;i<256;i++){P[i]=i;const a=r()*6.2832;gx[i]=Math.cos(a);gy[i]=Math.sin(a)}
+  for(let i=255;i>0;i--){const j=r()*(i+1)|0,t=P[i];P[i]=P[j];P[j]=t}for(let i=0;i<256;i++)P[i+256]=P[i];
+  return(x,y)=>{const X=Math.floor(x),Y=Math.floor(y),u=x-X,v=y-Y,a=X&255,b=Y&255,su=u*u*u*(u*(u*6-15)+10),sv=v*v*v*(v*(v*6-15)+10);
+    const A=P[P[a]+b],B=P[P[a+1]+b],C=P[P[a]+b+1],D=P[P[a+1]+b+1];
+    return mix(mix(gx[A]*u+gy[A]*v,gx[B]*(u-1)+gy[B]*v,su),mix(gx[C]*u+gy[C]*(v-1),gx[D]*(u-1)+gy[D]*(v-1),su),sv)*1.5};
+}
+// 细胞噪声：F2-F1，肌束之间的缝隙就是脂肪走的路
+function cells(seed){
+  const r=rng(seed),P=new Uint8Array(512),ox=new Float32Array(256),oy=new Float32Array(256);
+  for(let i=0;i<256;i++){P[i]=i;ox[i]=.08+r()*.84;oy[i]=.08+r()*.84}
+  for(let i=255;i>0;i--){const j=r()*(i+1)|0,t=P[i];P[i]=P[j];P[j]=t}for(let i=0;i<256;i++)P[i+256]=P[i];
+  return(x,y)=>{const X=Math.floor(x),Y=Math.floor(y);let a=9,b=9;
+    for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const k=P[P[X+i&255]+(Y+j&255)],dx=X+i+ox[k]-x,dy=Y+j+oy[k]-y,d=dx*dx+dy*dy;if(d<a){b=a;a=d}else if(d<b)b=d}
+    return Math.sqrt(b)-Math.sqrt(a)};
+}
+/* 纹理：mask 0–255 为脂肪；grain 为肌纤维明暗。kx/ky：每毫米的横纵频率（断面里肌纤维竖直） */
+function marble(w,h,wmm,hmm,{fat=.42,cap=9,seed=7,kx=1,ky=1,right=false}={}){
+  const n=noise2(seed),n2=noise2(seed+91),c1=cells(seed+5),c2=cells(seed+17),F=new Float32Array(w*h),mask=new Uint8Array(w*h),grain=new Uint8Array(w*h);
+  for(let j=0,p=0;j<h;j++)for(let i=0;i<w;i++,p++){
+    const x=i/w*wmm*kx,y=j/h*hmm*ky,wx=n(x*.3+3,y*.3)*1.5+n(x*1.1,y*1.1+9)*.42,wy=n2(x*.3,y*.3+5)*1.5+n2(x*1.1+7,y*1.1)*.42,X=x+wx,Y=y+wy;
+    const big=1-c1(X*.27,Y*.27)*1.5,sm=1-c2(X*.62,Y*.62)*1.35,patch=n2(x*.13+20,y*.13)*.34,br=n(x*.55+60,y*.55)*.3;
+    F[p]=Math.max(big+br*.8,sm*.94+br+patch*.6)+patch*.5+n(x*3.1,y*3.1)*.1;
+    grain[p]=clamp(128+n(x*2.4,y*.5+40)*72+n2(x*5.2,y*1.1)*34,0,255);
+  }
+  // 用抽样直方图求阈值，使脂肪面积等于 fat
+  const S=[];for(let p=0;p<F.length;p+=17)S.push(F[p]);S.sort((a,b)=>a-b);const th=S[Math.floor((1-fat)*(S.length-1))];
+  const cw=cap/wmm*w;
+  for(let j=0,p=0;j<h;j++){
+    const e=cw*(1+n(j/h*hmm*.13,seed)*.22),seam=cw*(1.7+n2(j/h*hmm*.12,seed+3)*.3);
+    for(let i=0;i<w;i++,p++){
+      let m=smooth(th-.085,th+.085,F[p]);
+      if(cap){const x=right?w-1-i:i;m=Math.max(m,1-smooth(e-1.5,e+1.5,x));if(x>e&&x<seam)m*=smooth(e,seam,x)*.8+.12}
+      mask[p]=m*255;
+    }
+  }
+  marble.last=F;return{w,h,mask,grain,wmm,hmm};
+}
+marble.at=(t,fat)=>{if(!t.S){t.S=[];for(let p=0;p<t.F.length;p+=17)t.S.push(t.F[p]);t.S.sort((a,b)=>a-b)}return t.S[Math.floor((1-fat)*(t.S.length-1))]};
+const ramp=st=>{const o=new Float32Array(768);for(let t=0;t<256;t++){let k=0;while(k<st.length-2&&t>st[k+1][0])k++;const[a,ca]=st[k],[b,cb]=st[k+1],u=clamp((t-a)/(b-a),0,1),A=rgb(ca),B=rgb(cb);for(let c=0;c<3;c++)o[t*3+c]=mix(A[c],B[c],u)}return o};
+const LEAN=ramp([[0,'#b52a3c'],[38,'#bc3444'],[47,'#c4464f'],[53,'#cd5c62'],[58,'#d37673'],[63,'#cc8f84'],[69,'#bb9b89'],[76,'#a8917e'],[86,'#978270'],[100,'#846b58'],[255,'#6a4b36']]);
+const FATC=ramp([[0,'#fbf2e8'],[28,'#f9ebdd'],[45,'#f5e0c8'],[62,'#efd2ae'],[82,'#e6c091'],[100,'#d9a972'],[135,'#bd8044'],[190,'#8a4f22'],[255,'#4a2410']]);
+const CR=[[0,'#a88f79'],[.12,'#b18e66'],[.3,'#a8733d'],[.65,'#7f4820'],[1.15,'#5b2f15'],[2,'#3a1c0e'],[3.6,'#1f120d'],[8,'#0e0a09']];
+const crustRGB=b=>{let k=0;while(k<CR.length-2&&b>CR[k+1][0])k++;const u=clamp((b-CR[k][0])/(CR[k+1][0]-CR[k][0]),0,1),A=rgb(CR[k][1]),B=rgb(CR[k+1][1]);return A.map((a,i)=>mix(a,B[i],u))};
+const HEAT={light:ramp([[0,'#fbf9ff'],[36,'#e2dafc'],[52,'#bcadf2'],[63,'#937ce1'],[75,'#6d51c9'],[100,'#40299a'],[160,'#21135c'],[255,'#0f0730']]),dark:ramp([[0,'#1d173d'],[30,'#33296b'],[55,'#5a48ad'],[75,'#8a78dc'],[100,'#bcaef7'],[160,'#e4ddff'],[255,'#ffffff']])};
+/* 把一帧温度场画进纹理画布 */
+function paintSection(tx,sim,fi,mode='meat',dark=false){
+  const{w,h,mask,grain}=tx,{nx,ny}=sim,[TA,TM]=sim.frames[clamp(fi,0,sim.frames.length-1)],me=sim.meta[clamp(fi,0,sim.meta.length-1)];
+  if(!tx.cv){tx.cv=document.createElement('canvas');tx.cv.width=w;tx.cv.height=h;tx.cx=tx.cv.getContext('2d');tx.img=tx.cx.createImageData(w,h);
+    tx.i0=new Uint16Array(w);tx.wx=new Float32Array(w);for(let i=0;i<w;i++){const f=clamp((i+.5)/w*nx-.5,0,nx-1.001);tx.i0[i]=f|0;tx.wx[i]=f-(f|0)}}
+  const d=tx.img.data,c0=crustRGB(me.B0),c1=crustRGB(me.B1),ra=new Float32Array(nx),rm=new Float32Array(nx),HT=HEAT[dark?'dark':'light'];
+  for(let j=0,p=0,q=0;j<h;j++){
+    const f=clamp((j+.5)/h*ny-.5,0,ny-1.001),j0=f|0,v=f-j0,o0=j0*nx,o1=o0+nx,cr=j<h/2?c0:c1;
+    for(let i=0;i<nx;i++){ra[i]=TA[o0+i]*(1-v)+TA[o1+i]*v;rm[i]=TM[o0+i]*(1-v)+TM[o1+i]*v}
+    for(let i=0;i<w;i++,p++,q+=4){
+      const a=tx.i0[i],u=tx.wx[i],T=ra[a]*(1-u)+ra[a+1]*u,M=rm[a]*(1-u)+rm[a+1]*u;let R,G,B;
+      if(mode==='heat'){const k=(T>255?255:T|0)*3,g=(mask[p]-128)*.018;R=HT[k]+g;G=HT[k+1]+g;B=HT[k+2]+g}
+      else{
+        const k=(M>255?255:M|0)*3,melt=T<30?0:T>62?1:(T-30)/32,m=mask[p]/255*(1-.3*melt*(mask[p]<250?1:.35)),g=(grain[p]-128)*(1-m)*.13;
+        R=LEAN[k]+(FATC[k]-LEAN[k])*m+g;G=LEAN[k+1]+(FATC[k+1]-LEAN[k+1])*m+g*.8;B=LEAN[k+2]+(FATC[k+2]-LEAN[k+2])*m+g*.8;
+        if(M>99){const s=clamp((M-99)/42,0,1)*.94,t=1+(grain[p]-128)*.0022+(mask[p]>150?.1:0);R=mix(R,cr[0]*t,s);G=mix(G,cr[1]*t,s);B=mix(B,cr[2]*t,s)}
+      }
+      d[q]=R;d[q+1]=G;d[q+2]=B;d[q+3]=255;
+    }
+  }
+  tx.cx.putImageData(tx.img,0,0);return tx.cv;
+}
+/* 朝上的肉面：T 为该面近表层温度，b 为上色程度 */
+function paintFace(tx,T,Tm,b,juice){
+  const{w,h,mask,grain}=tx;if(!tx.cv){tx.cv=document.createElement('canvas');tx.cv.width=w;tx.cv.height=h;tx.cx=tx.cv.getContext('2d');tx.img=tx.cx.createImageData(w,h)}
+  const d=tx.img.data,k=(clamp(Tm,0,99)|0)*3,s=clamp((Tm-96)/30,0,1),lv=[];for(let i=0;i<48;i++)lv.push(crustRGB(b*(.45+i/47*1.15)));
+  for(let p=0,q=0;p<w*h;p++,q+=4){
+    const m=mask[p]/255*(T>45?.78:1),g=(grain[p]-128)*.12*(1-m);
+    let R=LEAN[k]+(FATC[k]-LEAN[k])*m+g,G=LEAN[k+1]+(FATC[k+1]-LEAN[k+1])*m+g*.8,B=LEAN[k+2]+(FATC[k+2]-LEAN[k+2])*m+g*.8;
+    if(s){const c=lv[clamp((grain[p]*.62+mask[p]*-.16+34)/255*47|0,0,47)],f=s*.95;R=mix(R,c[0],f);G=mix(G,c[1],f);B=mix(B,c[2],f)}
+    d[q]=R;d[q+1]=G;d[q+2]=B;d[q+3]=255;
+  }
+  tx.cx.putImageData(tx.img,0,0);return tx.cv;
+}
+</script>
+<script>
+/* ---------- 五种烧法：文字、出处与演示参数 ---------- */
+const AIR={ht:10,wet:.3},REST=d=>({on:'rest',d,h:60,ht:22,wet:1,dry:.9});
+const SAU=(d,flip,Te=100)=>({on:'sauce',d,flip,h:900,Te,ht:90,Tt:Te*.96,wet:0,hs:300,Ts:Te}),RS=d=>({on:'rest',d,h:12,ht:8,wet:.25});
+const GR=(d,flip)=>({on:'grill',d,flip,h:110,Te:450,ht:12,Tt:75,wet:.3,hs:25,Ts:140,bk:12});
+const f1=x=>x.toFixed(1),f0=x=>Math.round(x);
+const METHODS=[
+{id:'pan',plaque:'热锅煎',name:'热锅煎，只翻一次',cover:455,seed:11,
+ sim:{L:19,W:85,cap:9,fat:.45,T0:4,segs:[{on:'pan',d:240,pan:235,heat:20,...AIR},{on:'pan',flip:1,d:240,heat:20,...AIR},REST(300)]},
+ from:"美国测试厨房（America's Test Kitchen）《How to Cook Wagyu Steaks》[1]",
+ why:'这家机构靠反复试做来写菜谱，并且把日本和牛与美国和牛分成两种做法。这里用的是日本和牛那一份。',
+ spec:[['肉','去骨西冷 283–397 g，厚 1.9 cm，够 3–4 人分'],['料','犹太盐 1 茶匙，黑胡椒 ½ 茶匙，片状海盐少许，不放油'],['锅具','25 cm 厚底平底锅、夹子、探针温度计'],['时间','盐渍 45 分钟起，火上 8–10 分钟，静置 5 分钟']],
+ note:'原文提醒：这么薄的日本和牛不要用逆向煎（先低温后高温），壳还没煎出来，里面已经过火。[1]',
+ coverCalls:[['crustT',0,m=>`焦壳，约 ${f1(m.k0)} mm`],['greyT',1,()=>'灰带：过了 65 °C'],['core',2,()=>'粉红区']],
+ steps:[
+ {h:'撒盐，冷藏',fig:[['45 分–24 时','冷藏'],['1 茶匙','犹太盐']],env:'fridge',act:'salt',dur:5,
+  do:'犹太盐均匀撒满两面，放进冰箱。超过 12 小时要裹上保鲜膜。[1]',hand:'手抬高一点撒，落得更匀，侧边也要沾到。能架在网架上最好，底面也能吹干。',see:'先冒出一层水珠，之后水珠被吸回去，表面发暗、略黏。',why:'盐有时间入味，要蒸掉的表面水分也更少，上色更快。[2]',no:'细盐比犹太盐密实得多，用细盐要减到约一半。',calls:[['face',0,()=>'水珠冒出，再被吸回']]},
+ {h:'擦干，撒胡椒',fig:[['½ 茶匙','黑胡椒']],env:'board',act:'dry',dur:5,
+  do:'用厨房纸按干两面和侧边，再撒黑胡椒。[1]',hand:'纸按住停几秒再揭，换干的一面再按，按到纸不再湿。脂边和侧边也要擦。',see:'表面哑光、不反光，纸上只剩淡淡的粉色。',why:'只要表面还有水，温度就卡在 100 °C 附近，水蒸干之前不会变褐。',calls:[['face',1,()=>'擦到不反光']]},
+ {h:'空锅烧到很热',fig:[['约 3 分钟','大火'],['218 °C','参考锅温']],env:'pan',act:'preheat',dur:5,heat:1,
+  do:'厚底锅开大火空烧约 3 分钟，烧到很热。[1] 手边有红外测温枪的话，218 °C 可以当参考。[2]',hand:'厚底锅蓄热多，冷肉放下去不容易掉温。先开窗、开油烟机，再烧锅。',see:'滴一滴水，水珠立刻满锅滚动，几秒内消失。',no:'不用放油，和牛自己会出油。[2]',calls:[['pan',1,()=>'水珠会滚动']]},
+ {h:'下锅，4 分钟不动',fig:[['4 分钟','第一面'],['中大火','']],env:'pan',act:'lay',t:[0,240],dur:9,heat:.72,
+  do:'放下牛排，转中大火，别移动，约 4 分钟，煎到充分上色。[1]',hand:'夹住一端，由近到远放下，油就不会溅向自己。放下后轻压几秒，让整面贴住锅。',fix:'粘住了别硬铲。再等一会儿，壳成形后会自己松开。',see:'侧面的变色线从锅底往上爬。边上的油由乳白变清亮，冒细泡。',hear:'均匀、连续的滋滋声。声音弱下去就加一点火，冒烟就减火。[1]',smell:'奶油味慢慢变成烤坚果味。',why:'越热，烤香越浓：230 °C 加热的牛肉，吡嗪类香气物质的种类比 170 °C 时多得多。[15]',
+  calls:[['line',1,()=>'变色线往上爬'],['oil',0,()=>'油变清亮']]},
+ {h:'翻面',fig:[['4–6 分钟','第二面']],env:'pan',act:'flip',t:[240,430],dur:8,heat:.72,probe:.4,
+  do:'用夹子翻面，再煎 4–6 分钟。[1]',hand:'锅够大，就翻到没放过肉的地方，那里更烫。脂边很厚，可以把牛排立起来，让脂边贴锅煎到金黄。',fix:'油太多、开始冒烟，就把锅离火，倒掉一些油再回来。',see:'翻上来的面是均匀的深褐色。几分钟后，表面开始渗出小汁珠。',touch:'按下去，从松软变得有弹性。',calls:[['face',0,()=>'均匀的深褐色'],['core',2,()=>'粉线越来越窄']]},
+ {h:'测温，离火',fig:[['54–57 °C','中心温度']],env:'pan',act:'probe',t:[430,480],dur:5,heat:.72,
+  do:'探针从侧面水平插到正中心，读数到 54–57 °C（130–135 °F）就离火。[1]',hand:'针尖停在最厚处的正中，别碰到锅，也别停在大块脂肪里。',fix:'壳够深了，温度还不到：转小火，勤翻几次，直到到温。',why:'中等熟度能让低熔点的脂肪软化、融化，吃起来更嫩。[1]',no:'别只看颜色。熟肉的颜色还受肉的酸度和肌红蛋白状态影响，靠不住。[11]',calls:[['core',1,m=>`这里 ${f0(m.p)} °C`]]},
+ {h:'静置',fig:[['5 分钟','砧板上']],env:'board',act:'rest',t:[480,780],dur:7,
+  do:'放到砧板上静置 5 分钟。[1]',no:'别用锡纸包紧，蒸汽会把壳闷软。',see:'表面的汁珠慢慢停住，断面里的粉红变得更匀。',why:'外层的热继续往里走，离火后中心还会再升 3–6 °C。[2]',calls:[['core',1,m=>`余热还在往里走`]]},
+ {h:'切片上桌',fig:[['85–113 g','每人的量']],env:'board',act:'slice',t:[780,780],dur:5,
+  do:'切片，撒一点片状海盐。脂肪多，每人 85–113 g 就够。[1]',hand:'先看清肌肉纤维的走向，刀垂直于它下。纤维切短了，更好嚼。',see:'一圈薄壳，两条窄灰带，中间是大片均匀的粉红。',calls:[]}
+ ]},
+{id:'flip',plaque:'分钟翻',name:'冷肉下锅，每分钟翻一次',cover:330,seed:29,
+ sim:{L:20,W:85,cap:9,fat:.45,T0:4,segs:[{on:'pan',d:60,pan:218,heat:26,...AIR},...[60,60,60,60,60,30].map(d=>({on:'pan',flip:1,d,heat:26,...AIR})),REST(300)]},
+ from:'ThermoWorks《Cooking Japanese Wagyu Steaks》[2]',
+ why:'ThermoWorks 是温度计厂商，这份做法全程用温度说话。勤翻的好处另有数学论文支持：比只翻一次最多快约 29%，翻过三四次以后就没有更多收益。[8]',
+ spec:[['肉','日本 A5 和牛牛排，演示按 2 cm 厚计算'],['料','犹太盐，不放油'],['锅具','铸铁锅、烤箱、红外测温枪、探针温度计'],['时间','盐渍 1 小时到过夜，火上约 6 分半（模型），静置 5 分钟']],
+ note:'肉的厚度不同，总时间会差很多。翻面看时间，离火看温度。',
+ coverCalls:[['crustT',0,()=>'两面轮流上色'],['core',1,()=>'粉红区更厚、更匀'],['greyB',2,()=>'两条灰带一样窄']],
+ steps:[
+ {h:'撒盐，冷藏',fig:[['1 小时起','可以过夜']],env:'fridge',act:'salt',dur:5,do:'两面撒犹太盐，冷藏至少 1 小时，可以放一夜。[2]',hand:'两面和侧边都撒到，平放，别叠在一起。',see:'表面由湿亮变成哑光，摸上去略黏。',why:'盐渗得更深，表面更干，变褐之前要赶走的水更少。[2]',calls:[['face',0,()=>'由湿亮变哑光']]},
+ {h:'烤箱里烧透铸铁锅',fig:[['218 °C','锅面']],env:'oven',act:'oven',dur:5,heat:1,do:'铸铁锅放进烤箱预热到 218 °C，再移到灶上开中大火，用红外测温枪确认锅面。[2]',hand:'移锅之前先把灶台的火点着，锅面就不会在路上凉下来。',why:'整口锅都烧透了，冷肉下锅时掉温更少。',no:'锅柄和锅一样烫，全程戴隔热手套。',calls:[['pan',1,()=>'整口锅都热透']]},
+ {h:'冷肉直接下锅',fig:[['约 4 °C','肉的起始温度'],['0 滴','油']],env:'pan',act:'lay',t:[0,60],dur:5,heat:.8,do:'牛排从冰箱拿出来直接下锅，不回温，不放油。[2]',hand:'由近到远放下，轻压几秒，让整面贴住锅。',hear:'放下去就该有响亮的滋滋声。没有声音，说明锅不够热。',why:'和牛脂肪熔点低，放到室温会先化掉一部分。从冷的开始，中心升温慢，能给煎壳争取时间。[2]',calls:[['core',1,()=>'中心还是冷的']]},
+ {h:'每 60 秒翻一次',fig:[['60 秒','翻一次']],env:'pan',act:'flip',t:[60,180],dur:8,heat:.8,do:'每 60 秒翻一次，像转动的烤叉，两面轮流受热。[2]',hand:'从侧面夹起，翻到锅里没放过肉的地方。用计时器定节奏，别凭感觉。',hear:'每翻一次，滋滋声都会重新响起来。',fix:'冒烟变多，就把火调小一档，翻面的节奏不变。',see:'颜色是一层层加深的，第一次翻上来只有浅褐色，不用急。',why:'翻上来的一面还很烫，热一部分散掉，一部分往里走，两边的灰带都不会太厚。',calls:[['face',0,()=>'一次比一次深']]},
+ {h:'第二次翻面后开始测温',fig:[['每翻一次','测一次']],env:'pan',act:'flip',t:[180,390],dur:10,heat:.8,probe:.01,do:'从第二次翻面以后，开始用探针看中心温度。[2]',hand:'探针从侧面插到正中，等读数停稳再看。',see:'出油越来越多。油太深就倒掉一些，锅里留薄薄一层。',hear:'声音从湿的嘶嘶声变成干脆的噼啪声。',calls:[['core',1,m=>`这里 ${f0(m.p)} °C`],['oil',0,()=>'出油变多']]},
+ {h:'52 °C 离火',fig:[['52 °C','三分熟的离火点']],env:'board',act:'lift',t:[390,390],dur:3,do:'读数到 52 °C（125 °F）离火。想要别的熟度，就在目标温度前 3–6 °C 离火。[2]',fix:'读数冲过了头，马上离火切片，散掉余热。',why:'温度再高，脂肪会大量流失。[2]',calls:[['core',1,()=>'52 °C，离火']]},
+ {h:'静置',fig:[['5 分钟','静置'],['+3–6 °C','余温']],env:'board',act:'rest',t:[390,690],dur:7,do:'静置 5 分钟，余温会把中心推到目标温度。[2]',no:'别包锡纸，也别把几块叠在一起。',see:'断面里冷热的界线慢慢变模糊。',calls:[['core',1,()=>'中心继续升温']]},
+ {h:'薄切，小份',fig:[['薄片','小份上桌']],env:'board',act:'slice',t:[690,690],dur:5,do:'切成薄片，小份上桌。[2]',hand:'逆着纹理下刀，一次只切几片，吃完再切，剩下的不容易凉。',see:'粉红几乎铺满断面，只有贴着焦壳的地方是灰的。',calls:[]}
+ ]},
+{id:'simmer',plaque:'煎煮歇',name:'只在开头煎，之后温煮和静置',cover:300,seed:47,
+ sim:{L:30,W:95,cap:0,fat:.2,T0:10,kx:1.6,segs:[{on:'pan',d:60,pan:245,heat:34,bk:4,...AIR},{on:'pan',flip:1,d:60,heat:34,bk:4,...AIR},{on:'water',d:5,h:1500,Te:98,ht:1500,Tt:98,wet:0,hs:1200,Ts:98},SAU(40,0,55),SAU(45,0,82),SAU(60),SAU(60,1),RS(120),SAU(60),SAU(60,1),RS(120),SAU(30),SAU(30,1),RS(60),SAU(30),SAU(30,1),RS(60),SAU(40),RS(120)]},
+ from:'野﨑洋光，东京「分とく山」总料理长，《サライ》2022 年 9 月号 [3]',
+ why:'他认为在家煎牛排最难的是火候，煎过头会流失肉汁、变硬。所以只在开头上色，后面用煮汁慢慢加温，像低温烹调一样。[3]',
+ spec:[['肉','和牛臀肉（ランプ）300 g，厚 3 cm，2 人份 [3]'],['煮汁','水 125 mL、清酒 125 mL、砂糖 30 g、酱油 1 大匙'],['收尾','番茄酱 1 大匙，西洋菜适量，可以配芥末'],['锅具','不粘平底锅、汤锅、计时器']],
+ note:'演示的升温速度按原文的目标温度 65–75 °C 校准。锅和火力不同，结果会有出入，以温度计为准。',
+ coverCalls:[['sauce',0,()=>'煮汁托住温度'],['core',1,()=>'中心慢慢升温'],['crustT',2,()=>'只有一层浅壳']],
+ steps:[
+ {h:'先备好煮汁和计时器',fig:[['250 mL','水和清酒各半']],env:'board',act:'mix',dur:4,do:'水、清酒、砂糖、酱油先混好，番茄酱单独放，最后才用。另外烧一锅开水。[3]',hand:'漏勺、夹子和一个温热的盘子也先摆好。',why:'后面的每一步都按分秒算，边煮边找调料会来不及。',calls:[['bowl',2,()=>'煮汁']]},
+ {h:'大火，两面浅浅上色',fig:[['大火','两面'],['浅褐色','就停']],env:'pan',act:'lay',t:[0,120],dur:7,heat:1,do:'不粘锅大火烧热，放入牛肉，表面轻微上色就翻面，另一面同样，然后取出。用铁锅或不锈钢锅要加少量油。[3]',hand:'锅烧到很热再放肉。放下后别动，边缘一变色就翻。',see:'只要浅褐色，里面还是全生的。原文没给秒数，演示按每面 1 分钟。',calls:[['core',1,()=>'里面还是生的']]},
+ {h:'在开水里过一下',fig:[['几秒','立刻捞出']],env:'water',act:'dip',t:[120,125],dur:3.4,heat:.8,do:'放进大量开水里快速过一下，马上捞出，去掉表面的油和杂味。[3]',hand:'夹住整块浸下去，翻一个身就提起来，再用纸吸干表面的水。',see:'水面浮起一层油花。',calls:[['face',1,()=>'表面的油被带走']]},
+ {h:'第一轮：煮 2 分，歇 2 分',fig:[['1 分钟','每面'],['2 分钟','静置']],env:'sauce',act:'simmer',t:[125,450],dur:11,heat:.6,do:'煎锅不洗，倒入煮汁，开中火，趁煮汁没热就把牛肉放回去。煮开后每面煮 1 分钟，撇掉浮沫，取出静置 2 分钟。煮汁留在锅里继续熬。[3]',hand:'等煮汁冒出大泡再按计时器。浮沫用勺背推到锅边，一次舀掉。',see:'浮沫聚到锅边。煮汁淹到肉的下半截，翻面让两边轮流浸到。',calls:[['sauce',0,()=>'煮开了才计时'],['core',1,m=>`中心 ${f0(m.p)} °C`]]},
+ {h:'第二轮：再来一次',fig:[['1 分钟','每面'],['2 分钟','静置']],env:'sauce',act:'simmer',t:[450,690],dur:9,heat:.6,do:'放回牛肉，两面各煮 1 分钟，再取出静置 2 分钟。[3]',touch:'按下去还很软，说明中心还没到。',why:'歇的时候，外层的热往里走。加热和静置交替，中心升温，外层不会一直受高温。',calls:[['core',1,m=>`中心 ${f0(m.p)} °C`]]},
+ {h:'第三、四轮：缩短到 30 秒',fig:[['30 秒','每面'],['1 分钟','静置']],env:'sauce',act:'simmer',t:[690,930],dur:9,heat:.6,do:'两面各煮 30 秒，取出静置 1 分钟。煮汁明显收浓后，再做一次。[3]',hand:'煮汁越浓越容易焦底，时不时晃一晃锅。',see:'气泡由小变大、变黏，锅铲划过能看见锅底。',calls:[['sauce',0,()=>'煮汁变浓'],['core',1,m=>`中心 ${f0(m.p)} °C`]]},
+ {h:'加番茄酱，收汁裹味',fig:[['65–75 °C','中心温度']],env:'sauce',act:'glaze',t:[930,970],dur:5,heat:.7,do:'煮汁里加番茄酱，煮到浓稠发亮，放回牛肉略加热。[3]',fix:'汁收得太干，加一点水或酒。中心温度还不到，就重复上一步。',touch:'用手指按，有回弹就取出。[3]',why:'番茄酱补上鲜味和甜味，也让酱汁有光泽。[3]',calls:[['sauce',0,()=>'浓稠、发亮'],['core',1,m=>`中心 ${f0(m.p)} °C`]]},
+ {h:'稍凉后斜刀切片',fig:[['一口大小','斜刀片']],env:'board',act:'slice',t:[970,1090],dur:6,do:'稍微放凉，斜刀片成一口大小，配西洋菜，可以蘸芥末。[3]',hand:'刀放斜，切面更大，更容易挂住酱汁。',see:'断面从边到心颜色接近，没有明显的灰圈。',calls:[]}
+ ]},
+{id:'grill',plaque:'炭网烧',name:'炭火网烧薄片',cover:40,seed:61,thin:1,
+ sim:{L:6,W:70,cap:0,fat:.45,T0:6,segs:[GR(45),GR(18,1),{on:'rest',d:15}]},
+ from:'松浦達也，《教養としての「焼肉」大全》作者，テレ東プラス 2022 年 9 月 [4]',
+ why:'他把烧肉拆成火力、烤网和翻面三条规矩，再按部位分别处理。他不给秒数，因为每台炉子的火力都不同，要看信号。[4]',
+ spec:[['肉','霜降多、筋少的上等五花或里脊薄片'],['料','盐或酱汁'],['锅具','炭炉或燃气烤炉，夹生肉和熟肉的夹子各一把'],['时间','演示按 6 mm 厚估算：第一面约 45 秒，第二面约 15 秒']],
+ note:'断面的厚度在图里放大显示，方便看清里面的变化。',
+ coverCalls:[['edge',0,()=>'边缘先变褐'],['core',1,()=>'脂肪变透明'],['drip',2,()=>'油滴进炭里']],
+ steps:[
+ {h:'认清火区',fig:[['中央','火力最强']],env:'grill',act:'zones',dur:4,do:'炭炉中央最强，周围是中火，边缘是弱火。燃气烤炉多是上下两头强、中间中火、左右两端弱。先摸清，再摆肉。[4]',hand:'手掌隔一拳停在网的上方试火：马上就待不住的是强火，能多停一会儿的是弱火。',see:'炭烧到表面发白、里面通红再开始。',calls:[['zL',0,()=>'边缘：弱火'],['zM',1,()=>'中央：强火'],['zR',2,()=>'边缘：弱火']]},
+ {h:'用脂肪养网',fig:[['先烧热','再蹭油']],env:'grill',act:'oil',dur:5,do:'网先充分烧热，用带油的肉（比如盐味牛舌或内脏）在网上蹭几下，铺上一层油，肉就不容易粘。[4]',hand:'用夹子夹住肥肉，朝一个方向蹭，蹭到网丝发亮。',no:'网上烤焦的地方别刮，刮下来的黑屑会粘到肉上。[4]',calls:[['zM',1,()=>'蹭出一层油光']]},
+ {h:'只用一半的网',fig:[['约 50%','网面使用率']],env:'grill',act:'place',dur:4,do:'网面只摆一半，留出空位给翻面用。霜降多、筋少的上等肉放在中火区。[4]',hand:'肉片之间留空，别叠。蘸过酱汁的先滤一滤，免得滴进炭里起火。',why:'摆得太满，整张网的温度都会降下来，肉会出水。',calls:[['spotB',2,()=>'留给翻面的空位']]},
+ {h:'第一面多烤一会儿',fig:[['中火','第一面久一些']],env:'grill',act:'sear',t:[0,45],dur:8,do:'第一面烤得久一些，先把香味烤出来。[4]',hand:'放下去就别动，先烤出焦香的一面，再考虑翻。[4]',see:'边缘变褐，脂肪由白变透明，油珠开始往下滴。普通五花看筋：筋一收缩、肉片卷起来，就是翻面的时候。[4]',smell:'油滴到炭上，冒出短促的嘶声和烟香。',no:'火苗窜起来，就先把肉挪开。',calls:[['edge',0,()=>'边缘变褐'],['core',1,()=>'脂肪变透明'],['drip',2,()=>'油珠往下滴']]},
+ {h:'翻到旁边的空位',fig:[['换位','不要原地翻']],env:'grill',act:'move',t:[45,50],dur:3.2,do:'翻面时，把肉放到旁边的空位上。[4]',hand:'夹住一角，一次翻过去，摊平。',why:'原来那块网的热已经被肉吸走，放回原位等于在变凉的地方烤。[4]',calls:[['spotA',0,()=>'这里已经变凉'],['spotB',2,()=>'这里还烫']]},
+ {h:'第二面轻轻上色',fig:[['短时间','逼出油']],env:'grill',act:'sear2',t:[50,63],dur:5,do:'第二面稍微上色就好，主要是把油逼出来，然后马上吃。[4]',hand:'换成夹熟肉的夹子再夹走。',see:'朝上的一面渗出清亮的汁和油，就可以夹走。',calls:[['face',0,()=>'汁和油变清亮']]},
+ {h:'换一种肉，换一种火',fig:[['看部位','选火力']],env:'grill',act:'zoo',dur:4,list:[['普通里脊','强火、短时间，烤久了会硬'],['上等里脊','中火，充分加热也不会硬'],['普通五花','中火慢烤，看筋卷起来就翻'],['横膈膜','中火，把表面烤透，芯热了也软'],['厚切牛舌','中火烤，移到弱火歇一下，重复 2–3 次']],do:'不同部位的火力差别很大。[4]',calls:[['zA',0,()=>'厚切牛舌：弱火歇着'],['zB',1,()=>'普通里脊：强火'],['zC',2,()=>'普通五花：中火']]}
+ ]},
+{id:'sukiyaki',plaque:'寿喜烧',name:'关西寿喜烧，先烧肉再加菜',cover:13,seed:83,thin:1,pot:1,
+ sim:{L:2.5,W:80,cap:0,fat:.42,T0:6,segs:[{on:'pan',d:10,pan:205,heat:22,bk:110,...AIR},{on:'sauce',d:4,h:700,Te:103,ht:10,Tt:60,wet:.2,hs:120,Ts:100},{on:'sauce',flip:1,d:6,h:700,Te:103,ht:10,Tt:60,wet:.2,hs:120,Ts:100},{on:'sauce',d:14,h:700,Te:103,ht:14,Tt:80,wet:0,hs:200,Ts:100}]},
+ from:'东京品川区的饮食资料 [5]，用量参考 macaroni 的两人份食谱 [6]',
+ why:'关东是煮，关西是烧：先把肉烧好、调味，尝过肉，再往锅里加菜。[5] 通常说，和牛的甜香在约 80 °C 时最明显，薄片很容易做到。[17]',
+ spec:[['肉','寿喜烧用牛肉薄片 200 g，2 人份 [6]'],['料','粗砂糖 2 大匙、酱油 30 mL、清酒 30 mL、牛脂一小块 [6]'],['菜','白菜、长葱、香菇、煎豆腐 [6]'],['锅具','浅口铁锅']],
+ note:'薄片只有 2–3 mm，断面的厚度在图里放大显示。',
+ coverCalls:[['face',0,()=>'还剩一点红'],['sauce',2,()=>'糖和酱油起泡']],
+ steps:[
+ {h:'肉片分开，菜放手边',fig:[['200 g','薄片，2 人份']],env:'board',act:'sheets',dur:4,do:'肉片一片片分开，菜先切好放在手边。',hand:'薄片从冰箱拿出来放软一点，更容易揭开、摊平。',why:'每片肉只烧几十秒，开始以后没有时间再切菜。',calls:[]},
+ {h:'用牛脂抹遍锅底',fig:[['牛脂','抹匀']],env:'pot',act:'suet',dur:5,heat:.6,do:'铁锅烧热，用牛脂抹遍锅底。[5]',hand:'夹着牛脂沿锅底画圈，锅边也抹到。',see:'牛脂边化边变小，锅底均匀发亮。',calls:[['pan',1,()=>'锅底均匀发亮']]},
+ {h:'先烧肉',fig:[['几十秒','每片']],env:'pot',act:'sear',t:[0,10],dur:6,heat:.7,do:'肉片摊平下锅，先烧肉。[5]',hand:'一次只下两三片，摊开，别叠。',see:'红色还剩一点时就调味，肉更软。[6]',hear:'细碎的滋滋声，没有水声。出水了，说明火小或者肉放多了。',calls:[['edge',0,()=>'边缘先变色'],['face',1,()=>'上面还是红的']]},
+ {h:'撒糖，淋清酒和酱油',fig:[['2 大匙','粗砂糖'],['各 30 mL','清酒、酱油']],env:'pot',act:'season',t:[10,20],dur:7,heat:.6,do:'把砂糖、清酒和酱油直接加到肉上。[5] 上面写的是两人份的总量[6]，一片一片烧，就分几次加。',hand:'先把糖撒在肉上，再沿锅边淋酒和酱油，锅边烫，香气出得快。',see:'糖化开，酱油起泡，肉边变成发亮的褐色。',no:'糖和酱油很快会焦，火不要太大。',calls:[['face',0,()=>'还剩一点红就调味'],['sauce',2,()=>'糖化开，起泡',.55]]},
+ {h:'先尝第一片',fig:[['先吃肉','再加菜']],env:'pot',act:'taste',t:[20,20],dur:4,heat:.35,do:'这时先尝肉，还不加菜。[5]',smell:'甜、带奶脂的香气，像椰子或桃子。[24] 它来自内酯类物质，可能是和牛脂肪氧化后受热生成的。[16]',calls:[['face',0,()=>'这时最香']]},
+ {h:'续肉，从白菜开始加菜',fig:[['出水多的菜','先放']],env:'pot',act:'veg',t:[20,34],dur:6,heat:.6,do:'再烧几片肉，从出水多的白菜开始依次加菜。[5] 快煮干了，就加酒或水。[6]',hand:'肉和菜分两边放，别让肉一直泡在汤里。',see:'菜出水以后，锅里从烧变成煮，味道会变淡，边尝边补。',calls:[]},
+ {h:'蘸生蛋液',fig:[['生蛋液','可以不用']],env:'bowl',act:'egg',dur:4,do:'喜欢的话，煮好蘸生蛋液吃。[5]',no:'只用标明可以生食的鸡蛋。孕妇、幼儿、老人和免疫力低的人不要吃生蛋。',calls:[]},
+ {h:'另外两种烧法',fig:[],env:'pot',act:'yonezawa',dur:4,heat:.5,list:[['米泽','把肉放在菜上，用蒸汽焖熟。当地人认为米泽牛脂肪熔点低，直接贴锅，油会流光。[5]'],['东京いし橋','1872 年创业。锅里只放少量酱汁，一片一片地烧。[7]']],do:'同样是薄片和牛，各地的处理不一样。',calls:[['face',1,()=>'米泽：肉垫在菜上焖']]}
+ ]}
+];
+</script>
+<script>
+/* ---------- 舞台：全部用 Canvas 2D 画 ---------- */
+const TAU=Math.PI*2,R0=rng(5);
+let C={},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const readTheme=()=>{const s=getComputedStyle(document.documentElement),g=n=>s.getPropertyValue(n).trim(),dark=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
+  C={dark,ink:dark?'#f4ece6':'#1e1a1a',tile:dark?'#2b3134':'#f6f8f7',tile2:dark?'#30373a':'#ffffff',grout:dark?'#1e2325':'#d9e0dd',shade:dark?'rgba(0,0,0,.34)':'rgba(40,52,56,.10)',
+    iron:dark?'#0f1315':'#20272a',iron2:dark?'#1c2326':'#2f383c',iron3:dark?'#2a3337':'#465157',cut:dark?'#07090a':'#12171a',rim:dark?'#69757a':'#7d898e',
+    wood:dark?'#8d6c42':'#dcb67f',wood2:dark?'#a78252':'#eed0a3',wood3:dark?'#5e4629':'#b98f58',steel:dark?'#a6b0b4':'#a9b4b8',steel2:dark?'#dfe5e7':'#e9eef0',steel3:dark?'#6d777b':'#6f7b80',
+    cold:dark?'#24333a':'#dfebee',cold2:dark?'#30454e':'#c5d8dd',vio:dark?'#bdb0ff':'#4a35a8',halo:dark?'rgba(20,24,26,.72)':'rgba(255,255,255,.82)',steam:dark?'214,222,226':'196,207,211'}};
+const path=(c,f)=>{c.beginPath();f(c);c.closePath()};
+const rr=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+const line=(c,x1,y1,x2,y2,s,w)=>{c.strokeStyle=s;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()};
+const oval=(c,x,y,a,b,f)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,Math.max(.1,a),Math.max(.1,b),0,0,TAU);c.fill()};
+
+function wall(c,W,H,small){
+  c.fillStyle=C.tile;c.fillRect(0,0,W,H);const s=small?38:52;
+  for(let y=-10,r=0;y<H;y+=s,r++)for(let x=-(r%2)*s;x<W;x+=s*2){c.fillStyle=C.tile2;c.fillRect(x+1.5,y+1.5,s*2-3,2);c.fillStyle=C.grout;c.fillRect(x,y,s*2,1.5);c.fillRect(x,y,1.5,s)}
+  const g=c.createLinearGradient(0,0,W*.35,H);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,C.shade);c.fillStyle=g;c.fillRect(0,0,W,H);
+}
+const stove=(c,W,H,g)=>{const y=H-g.stove;c.fillStyle=C.iron;c.fillRect(0,y,W,g.stove);c.fillStyle=C.rim;c.fillRect(0,y,W,1.5)};
+
+/* 锅：后沿与锅底先画，断面最后画 */
+function panBack(c,g,o={}){
+  const m=(g.px0+g.px1)/2,rx=(g.px1-g.px0)/2,wh=g.wall*(o.deep||1),y=g.base;
+  path(c,c=>{c.moveTo(g.px0-g.fl,y-wh);c.ellipse(m,y-wh,rx+g.fl,g.ry*1.02,0,Math.PI,TAU);c.lineTo(g.px1,y);c.lineTo(g.px0,y)});
+  const gr=c.createLinearGradient(g.px0,0,g.px1,0);gr.addColorStop(0,C.iron3);gr.addColorStop(.35,C.iron2);gr.addColorStop(1,C.iron);c.fillStyle=gr;c.fill();
+  c.strokeStyle=C.rim;c.lineWidth=2;c.beginPath();c.ellipse(m,y-wh,rx+g.fl,g.ry*1.02,0,Math.PI,TAU);c.stroke();
+  path(c,c=>{c.ellipse(m,y,rx,g.ry,0,Math.PI,TAU)});c.fillStyle=C.iron3;c.fill();
+  c.save();path(c,c=>{c.ellipse(m,y,rx,g.ry,0,Math.PI,TAU)});c.clip();oval(c,m-rx*.35,y-g.ry*.5,rx*.55,g.ry*.42,C.dark?'rgba(255,255,255,.05)':'rgba(255,255,255,.09)');
+  if(o.hot>.55){c.fillStyle=`rgba(190,60,24,${(o.hot-.55)*.42})`;c.fillRect(g.px0,y-g.ry,g.px1-g.px0,g.ry)}
+  c.restore();
+}
+function panFront(c,g,o={}){
+  const y=g.base,wh=g.wall*(o.deep||1),t=g.tb;
+  path(c,c=>{c.moveTo(g.px0-g.fl-t*.62,y-wh);c.lineTo(g.px0-g.fl,y-wh);c.quadraticCurveTo(g.px0-g.fl*.35,y-4,g.px0+8,y);c.lineTo(g.px1-8,y);c.quadraticCurveTo(g.px1+g.fl*.35,y-4,g.px1+g.fl,y-wh);c.lineTo(g.px1+g.fl+t*.62,y-wh);c.quadraticCurveTo(g.px1+g.fl*.5,y+t*.7,g.px1-4,y+t);c.lineTo(g.px0+4,y+t);c.quadraticCurveTo(g.px0-g.fl*.5,y+t*.7,g.px0-g.fl-t*.62,y-wh)});
+  c.fillStyle=C.cut;c.fill();c.save();c.clip();c.strokeStyle=C.dark?'rgba(255,255,255,.10)':'rgba(255,255,255,.13)';c.lineWidth=1;c.beginPath();for(let x=g.px0-80;x<g.px1+80;x+=7){c.moveTo(x,y+t+2);c.lineTo(x+wh+t,y-wh-2)}c.stroke();c.restore();
+  c.strokeStyle=C.rim;c.lineWidth=1.2;c.beginPath();c.moveTo(g.px0+8,y+.5);c.lineTo(g.px1-8,y+.5);c.stroke();
+}
+function handle(c,g,o={}){const y=g.base-g.wall*(o.deep||1)+3;if(o.ears){for(const s of[-1,1]){const x=s<0?g.px0-g.fl:g.px1+g.fl;c.strokeStyle=C.iron;c.lineWidth=g.small?6:9;c.beginPath();c.ellipse(x+s*(g.small?10:16),y,g.small?10:16,g.small?6:9,0,0,TAU);c.stroke()}return}
+  const x=g.px1+g.fl,L=g.small?120:250,k=g.small?.6:1;path(c,c=>{c.moveTo(x-5,y-3);c.quadraticCurveTo(x+L*.26,y-20*k,x+L*.86,y-34*k);c.bezierCurveTo(x+L*1.03,y-38*k,x+L*1.03,y-16*k,x+L*.87,y-14*k);c.quadraticCurveTo(x+L*.26,y-4*k,x-5,y+11*k)});c.fillStyle=C.iron;c.fill();oval(c,x+L*.9,y-25*k,6*k,4.5*k,C.tile);c.strokeStyle=C.rim;c.lineWidth=1.3;c.beginPath();c.moveTo(x,y-3.5);c.quadraticCurveTo(x+L*.26,y-18.5*k,x+L*.84,y-32*k);c.stroke()}
+function flames(c,g,W,H,heat,t){
+  const y0=g.base+g.tb,yB=H-g.stove;c.fillStyle=C.iron2;const m=(g.px0+g.px1)/2,hw=(g.px1-g.px0)*.33;rr(c,m-hw,yB-(g.small?6:9),hw*2,g.small?6:9,2);c.fill();
+  for(const s of[-1,1]){c.fillStyle=C.iron;c.fillRect(m+s*hw*1.24-3,y0,6,yB-y0)}
+  if(heat<=0)return;const n=g.small?9:15,mh=yB-(g.small?6:9)-y0;
+  for(let i=0;i<n;i++){const x=m-hw*.92+hw*1.84*i/(n-1),f=still?.8:.72+.28*Math.sin(t*.011+i*2.3)*Math.cos(t*.0067+i),h=Math.max(4,Math.min(mh+3,mh*(.42+.72*heat)*f)),b=yB-(g.small?6:9),lean=(i/(n-1)-.5)*8;
+    path(c,c=>{c.moveTo(x-5,b);c.bezierCurveTo(x-7,b-h*.5,x-1+lean*.4,b-h*.6,x+lean,b-h);c.bezierCurveTo(x+2+lean*.3,b-h*.55,x+7,b-h*.5,x+5,b)});c.fillStyle='#3f7fe6';c.globalAlpha=.86;c.fill();
+    path(c,c=>{c.moveTo(x-2.4,b);c.quadraticCurveTo(x-2.6,b-h*.36,x+lean*.4,b-h*.56);c.quadraticCurveTo(x+2.8,b-h*.36,x+2.4,b)});c.fillStyle='#d4ecff';c.fill();c.globalAlpha=1}
+}
+function board(c,g,W,H,o={}){
+  const y=g.base,x0=g.px0-(g.small?4:22),x1=g.px1+(g.small?4:22),th=g.small?15:24;
+  oval(c,(x0+x1)/2,y+th+5,(x1-x0)/2,7,C.dark?'rgba(0,0,0,.4)':'rgba(40,50,54,.18)');
+  path(c,c=>{c.moveTo(x0,y);c.lineTo(x0+26,y-g.ry-6);c.lineTo(x1-26,y-g.ry-6);c.lineTo(x1,y)});c.fillStyle=C.wood2;c.fill();c.save();c.clip();c.strokeStyle=C.wood;c.lineWidth=1.2;for(let i=0;i<7;i++){const yy=y-3-i*(g.ry+4)/6.4;c.beginPath();c.moveTo(x0,yy);c.bezierCurveTo(x0+(x1-x0)*.3,yy-3+i%3,x0+(x1-x0)*.6,yy+3-i%2*4,x1,yy-1);c.stroke()}c.restore();
+  rr(c,x0,y,x1-x0,th,[0,0,5,5]);c.fillStyle=C.wood;c.fill();c.fillStyle=C.wood3;c.fillRect(x0,y+th-4,x1-x0,2);
+  c.fillStyle=C.wood3;c.fillRect(x0+(g.small?26:60),y+th,g.small?26:44,H-g.stove-y-th);c.fillRect(x1-(g.small?52:104),y+th,g.small?26:44,H-g.stove-y-th);
+}
+function fridge(c,g,W,H){
+  const x0=g.px0-(g.small?2:34),x1=g.px1+(g.small?2:34),y0=g.base-g.h-g.d-(g.small?18:34),y1=H-g.stove;
+  rr(c,x0-7,y0-7,x1-x0+14,y1-y0+7,[12,12,0,0]);c.fillStyle=C.steel;c.fill();rr(c,x0,y0,x1-x0,y1-y0,[7,7,0,0]);c.fillStyle=C.cold;c.fill();
+  c.save();c.clip();c.fillStyle=C.dark?'rgba(210,240,250,.12)':'rgba(255,255,255,.7)';path(c,c=>{c.moveTo(x0+30,y0);c.lineTo(x1-30,y0);c.lineTo(x1+20,y1);c.lineTo(x0-20,y1)});c.fill();
+  c.strokeStyle=C.cold2;c.lineWidth=1.5;c.beginPath();c.moveTo(x0+26,y0);c.lineTo(x0+26,g.base-g.ry*.7);c.moveTo(x1-26,y0);c.lineTo(x1-26,g.base-g.ry*.7);c.stroke();
+  c.strokeStyle=C.steel3;c.lineWidth=1;c.beginPath();for(let x=x0+8;x<x1;x+=g.small?10:15){c.moveTo(x,g.base);c.lineTo(mix(x,(x0+x1)/2,.1),g.base-g.ry)}c.stroke();line(c,x0+26,g.base-g.ry,x1-26,g.base-g.ry,C.steel3,1.5);
+  c.fillStyle=C.steel3;c.fillRect(x0,g.base,x1-x0,3.5);c.fillStyle=C.steel;c.fillRect(x0,g.base+3.5,x1-x0,1.5);
+  const ty=g.base+(g.small?14:20);path(c,c=>{c.moveTo(g.x-6,ty);c.lineTo(g.x+g.w+6,ty);c.lineTo(g.x+g.w-6,ty+9);c.lineTo(g.x+6,ty+9)});c.fillStyle=C.steel;c.fill();line(c,g.x-6,ty,g.x+g.w+6,ty,C.steel2,2);c.restore();
+}
+function grill(c,g,W,H,t,o={}){
+  const y=g.base,x0=g.px0-(g.small?2:20),x1=g.px1+(g.small?2:20),yB=H-g.stove+2,m=(x0+x1)/2;
+  // 炉膛与炭
+  path(c,c=>{c.moveTo(x0+16,y-g.ry);c.lineTo(x1-16,y-g.ry);c.lineTo(x1,y+4);c.lineTo(x0,y+4)});c.fillStyle='#241915';c.fill();
+  c.fillStyle='#1b1311';c.fillRect(x0,y+3,x1-x0,yB-y-3);
+  const n=g.small?13:22,r=rng(3);
+  for(let row=0;row<2;row++)for(let i=0;i<n;i++){const x=x0+12+(x1-x0-24)*(i+.5*(row?1:.35))/n,cx=Math.abs((x-m)/((x1-x0)/2)),hot=clamp(1.12-cx*1.02,.06,1),w=(x1-x0)/n*(1.05+r()*.3),h=Math.max(g.small?13:20,(yB-y)*.30)*(1+r()*.3),yy=yB-h*(row?1.5:.62)-2,a=(r()-.5)*.5,fl=still?.85:.78+.22*Math.sin(t*.0021+i*1.7+row);
+    c.save();c.translate(x,yy);c.rotate(a);rr(c,-w/2,-h/2,w,h,4);const gr=c.createLinearGradient(0,-h/2,0,h/2),k=hot*fl;gr.addColorStop(0,`rgb(${mix(58,255,k)|0},${mix(46,150,k*k)|0},${mix(44,62,k*k)|0})`);gr.addColorStop(.5,`rgb(${mix(42,214,k)|0},${mix(34,66,k)|0},${mix(32,28,k)|0})`);gr.addColorStop(1,'#2a1f1d');c.fillStyle=gr;c.fill();c.strokeStyle='rgba(20,12,10,.6)';c.lineWidth=1.2;c.stroke();c.beginPath();c.moveTo(-w*.3,-h*.1);c.lineTo(-w*.05,h*.12);c.lineTo(w*.28,-h*.06);c.stroke();c.restore()}
+  const glow=c.createRadialGradient(m,y+14,4,m,y+14,(x1-x0)*.42);glow.addColorStop(0,'rgba(255,120,40,.42)');glow.addColorStop(1,'rgba(255,90,30,0)');c.fillStyle=glow;c.fillRect(x0,y-g.ry,x1-x0,yB-y+g.ry);
+  for(const s of[-1,1]){const x=s<0?x0:x1;rr(c,s<0?x-(g.small?9:22):x,y-4,g.small?9:22,yB-y+4,3);c.fillStyle=C.wood;c.fill();c.fillStyle=C.wood3;c.fillRect(s<0?x-(g.small?9:22):x,y+(yB-y)*.5,g.small?9:22,2)}
+  // 网
+  c.strokeStyle=o.oiled?'#cfd6d8':'#8c979b';c.lineWidth=g.small?1.4:2;c.beginPath();for(let x=x0+7;x<x1;x+=g.small?9:13){c.moveTo(x,y);c.lineTo(mix(x,m,.075),y-g.ry)}c.stroke();line(c,x0+15,y-g.ry,x1-15,y-g.ry,'#aab4b7',2);line(c,x0+7,y-g.ry*.5,x1-7,y-g.ry*.5,'#8c979b',1.4);
+}
+const grate=(c,g)=>{const x0=g.px0-(g.small?2:20),x1=g.px1+(g.small?2:20);for(let x=x0+7;x<x1;x+=g.small?9:13){oval(c,x,g.base+1.5,g.small?2:2.8,g.small?2:2.8,'#5f6a6e');oval(c,x-.6,g.base+.8,g.small?.8:1.2,g.small?.8:1.2,'#e4eaec')}};
+/* 液体：煮汁或清水 */
+function liquid(c,g,o,t,front){
+  const y=g.base,lh=o.lh,m=(g.px0+g.px1)/2,rx=(g.px1-g.px0)/2+g.fl*Math.min(1,lh/g.wall)*.8;
+  if(!front){path(c,c=>{c.ellipse(m,y-lh,rx,g.ry*.98,0,Math.PI,TAU);c.lineTo(g.px1,y);c.lineTo(g.px0,y)});c.fillStyle=o.top;c.fill();oval(c,m-rx*.4,y-lh-g.ry*.5,rx*.3,g.ry*.14,'rgba(255,255,255,.16)')}
+  else{const L=[[g.px0-g.fl*.8*Math.min(1,lh/g.wall),o.x0??g.x+3],[o.x1??g.x+g.w-3,g.px1+g.fl*.8*Math.min(1,lh/g.wall)]];c.fillStyle=o.side;
+    L.forEach(([a,b],k)=>{if(b<=a)return;path(c,c=>{c.moveTo(a,y-lh);for(let i=0;i<=8;i++)c.lineTo(mix(a,b,i/8),y-lh+(o.boil&&!still?Math.sin(t*.012+i*1.9+a)*1.6*o.boil:0));c.lineTo(k?g.px1-8:b,y);c.lineTo(k?a:g.px0+8,y)});c.fill()});
+    if(o.cover){c.globalAlpha=.42;c.fillRect(g.x,y-lh,g.w,lh);c.globalAlpha=1}
+  }
+  if(o.boil){const q=rng(12+(still?0:(t/130|0))),n=(g.small?18:36)*o.boil;for(let i=0;i<n;i++){const u=q(),v=q(),x=front?(u<.5?mix(g.px0,o.x0??g.x,u*2):mix(o.x1??g.x+g.w,g.px1,u*2-1)):mix(g.px0+14,g.px1-14,u),yy=front?y-lh+1-q()*2:y-lh-v*g.ry*.86,r=(1+q()*3.2)*(g.small?.75:1)*(o.big||1);if(front&&x>(o.x0??g.x)-2&&x<(o.x1??g.x+g.w)+2)continue;c.beginPath();c.arc(x,yy,r,0,TAU);c.fillStyle=o.bub;c.fill();c.strokeStyle='rgba(255,255,255,.34)';c.lineWidth=.8;c.stroke()}}
+}
+/* 牛排：断面在前，朝上的肉面在后 */
+const frontPath=(c,x,y,w,h,thin)=>{const a=Math.min(h*.46,30),b=Math.min(h*.36,24),s=thin?h*.10:Math.min(3,h*.03);path(c,c=>{c.moveTo(x+a,y-h);c.quadraticCurveTo(x+w*.5,y-h+s,x+w-b,y-h);c.quadraticCurveTo(x+w,y-h,x+w,y-h+b);c.lineTo(x+w-1,y-b*.8);c.quadraticCurveTo(x+w-1,y,x+w-b*1.1,y);c.lineTo(x+a*.9,y);c.quadraticCurveTo(x+1,y,x+1,y-a*.8);c.quadraticCurveTo(x-1.5,y-h*.5,x+1,y-h+a*.8);c.quadraticCurveTo(x+1,y-h,x+a,y-h)})};
+const facePath=(c,x,y,w,d,h)=>{const a=Math.min(h*.46,30)*.78,b=Math.min(h*.36,24)*.95;path(c,c=>{c.moveTo(x+1,y+a);c.bezierCurveTo(x+1,y-d*.25,x+w*.02,y-d*.86,x+w*.085,y-d*.94);c.quadraticCurveTo(x+w*.3,y-d*1.05,x+w*.55,y-d);c.quadraticCurveTo(x+w*.82,y-d*.98,x+w*.905,y-d*.92);c.bezierCurveTo(x+w*.975,y-d*.82,x+w-.5,y-d*.3,x+w-.5,y+b);c.lineTo(x+w*.5,y+Math.min(4,a*.3))})};
+function drawSteak(c,g,o){
+  const{x,w}=o,h=o.h,d=o.d,y=o.y;
+  if(o.u==null||o.u<=0||o.u>=1){
+    if(!o.noFace){c.save();facePath(c,x,y-h,w,d,h);c.clip();c.drawImage(o.face,x,y-h-d*1.05,w,d*1.05+Math.min(h*.42,26));
+      const gl=c.createLinearGradient(0,y-h-d,0,y-h);const sh=o.sheen??.3;gl.addColorStop(0,`rgba(255,248,244,${sh*.3})`);gl.addColorStop(1,`rgba(255,248,244,${sh})`);c.fillStyle=gl;c.fillRect(x,y-h-d-3,w,d+30);if(o.over)o.over(c,x,y-h,w,d);c.restore()}
+    c.save();frontPath(c,x,y,w,h,o.thin);c.clip();c.save();if(o.inv){c.translate(0,2*y-h);c.scale(1,-1)}c.drawImage(o.front,x,y-h,w,h);c.restore();
+    const g2=c.createLinearGradient(0,y-h,0,y);g2.addColorStop(0,'rgba(50,8,10,.12)');g2.addColorStop(.3,'rgba(50,8,10,.02)');g2.addColorStop(1,'rgba(40,10,10,.18)');c.fillStyle=g2;c.fillRect(x,y-h,w,h);c.restore();
+    c.strokeStyle='rgba(255,250,244,.8)';c.lineWidth=g.small?1.3:2;c.beginPath();const a=Math.min(h*.46,30);c.moveTo(x+a*.7,y-h+.8);c.quadraticCurveTo(x+w*.5,y-h+(o.thin?h*.1:Math.min(3,h*.03))+.6,x+w-a*.6,y-h+.8);c.stroke();
+    return;
+  }
+  // 翻面：先看到贴锅的那一面，再翻到上面
+  const u=o.u,A=u<.5?u*Math.PI:(1-u)*Math.PI,hf=Math.max(1,h*Math.cos(A)),D2=clamp(h*1.25,g.small?46:78,g.small?96:176),yc=y-h/2-d/2*smooth(.2,.8,u)-Math.sin(u*Math.PI)*o.lift,fh=u<.5?D2*Math.sin(A):d+(D2-d)*Math.sin(A);
+  const front=(yy,inv)=>{c.save();frontPath(c,x,yy,w,hf,o.thin);c.clip();if(inv){c.translate(0,2*yy-hf);c.scale(1,-1)}c.drawImage(o.front,x,yy-hf,w,hf);c.restore()};
+  if(u<.5){const top=yc-(hf+fh)/2;if(d*(1-2*u)>2){c.save();facePath(c,x,top,w,d*(1-2*u),hf);c.clip();c.drawImage(o.face,x,top-d*(1-2*u)*1.05,w,d*(1-2*u)*1.05+Math.min(h*.42,26));c.restore()}
+    c.save();c.translate(0,2*(top+hf));c.scale(1,-1);facePath(c,x,top+hf,w,fh,hf);c.clip();c.drawImage(o.next,x,top+hf-fh*1.05,w,fh*1.05+Math.min(h*.42,26));c.restore();front(top+hf,o.inv)}
+  else{const top=yc-(hf+fh)/2+fh;c.save();facePath(c,x,top,w,fh,hf);c.clip();c.drawImage(o.next,x,top-fh*1.05,w,fh*1.05+Math.min(h*.42,26));c.restore();front(top+hf,!o.inv)}
+}
+function tongs(c,x,y,h,g,open=0){ // 从右侧夹住牛排一端
+  const s=g.small?.6:1,m=y-h/2,X=x+168*s,Y=m-46*s;c.lineCap='round';c.lineJoin='round';
+  for(const k of[1,-1]){const gy=m+k*(h/2+4+open*15*s);for(const[col,lw,o]of[[k<0?C.steel:C.steel3,8*s,0],[C.steel2,2*s,-2*s]]){c.strokeStyle=col;c.lineWidth=lw;c.beginPath();c.moveTo(x-30*s,gy+o);c.lineTo(x+10*s,gy+k*3*s+o);c.bezierCurveTo(x+50*s,gy+k*8*s+o,X-56*s,Y+k*13*s+o,X,Y+o);c.stroke()}
+    c.fillStyle=C.steel3;for(let i=0;i<4;i++)c.fillRect(x-(28-i*7)*s,gy-k*4*s-(k>0?2:0)*s,3*s,3*s)}
+  oval(c,X,Y,8*s,8*s,C.steel3);oval(c,X,Y,3.4*s,3.4*s,C.steel2);c.lineCap='butt';
+}
+function sticks(c,x,y,g){const s=g.small?.6:1;c.lineCap='round';for(const k of[0,1]){c.strokeStyle=k?C.wood3:C.wood;c.lineWidth=5*s;c.beginPath();c.moveTo(x-12,y+k*9*s-3);c.lineTo(x+150*s,y-150*s+k*26*s);c.stroke()}c.lineCap='butt'}
+function towel(c,g,x,y,w,d,k,stain){ // k:0 高处 1 贴住
+  const yy=y-(1-k)*(g.small?54:92);path(c,c=>{c.moveTo(x-10,yy+3);c.lineTo(x+w*.05,yy-d*1.12);c.lineTo(x+w*.95,yy-d*1.15);c.lineTo(x+w+12,yy+3);c.quadraticCurveTo(x+w*.7,yy+12,x+w*.5,yy+7);c.quadraticCurveTo(x+w*.25,yy+2,x-10,yy+3)});c.fillStyle=C.dark?'#e4e0dc':'#ffffff';c.fill();c.strokeStyle='rgba(60,60,60,.26)';c.lineWidth=1.2;c.stroke();
+  c.save();c.clip();c.strokeStyle='rgba(120,120,120,.16)';c.beginPath();for(let i=1;i<12;i++){c.moveTo(x+w*i/12-6,yy+8);c.lineTo(mix(x+w*i/12,x+w/2,.08),yy-d*1.2)}c.stroke();if(stain){const r=rng(8);for(let i=0;i<9;i++)oval(c,x+w*(.12+r()*.76),yy-d*(.15+r()*.75),14+r()*24,4+r()*5,`rgba(214,96,110,${.16*stain})`)}c.restore();
+}
+function grains(c,g,x,y,w,d,p,kind,fly){ // 撒落的盐/胡椒/砂糖；fly 只画半空中的
+  const n=g.small?70:150,q=rng(kind==='pepper'?21:kind==='sugar'?33:14),col={salt:C.dark?'#fff':'#8fa0a6',pepper:C.dark?'#d8ccc4':'#2c2320',sugar:C.dark?'#fff3dc':'#c99a4b'}[kind],land={salt:'rgba(255,255,255,.95)',pepper:'#261c19',sugar:'#fff8ea'}[kind];
+  for(let i=0;i<n;i++){const u=q(),v=q(),t0=q()*.62,tx=x+w*(.04+u*.92),ty=y-d*(.08+v*.84),f=(p-t0)/.3;if(f<=0)continue;const s=(kind==='sugar'?2.6:1.7)*(g.small?.8:1)*(.7+q()*.7);
+    if(f<1){if(fly){c.fillStyle=col;c.fillRect(tx-(1-f)*6,ty-(1-f*f)*(g.small?64:118),s*1.25,s*1.25)}}else if(!fly){c.fillStyle=land;c.fillRect(tx,ty,s,s*.8)}}
+}
+function beads(c,x,y,w,d,k,col){const q=rng(40);for(let i=0;i<34;i++){const u=q(),v=q(),s=q(),z=clamp(k*1.5-s*.5,0,1);if(z<=0)continue;const r=(2.2+s*4.6)*z*(w<420?.7:1);oval(c,x+w*(.07+u*.86),y-d*(.1+v*.8),r*1.35,r*.72,col);oval(c,x+w*(.07+u*.86)-r*.4,y-d*(.1+v*.8)-r*.25,r*.42,r*.2,'rgba(255,255,255,.9)')}}
+function knife(c,g,x,yTip,L){const s=g.small?.62:1;path(c,c=>{c.moveTo(x-1,yTip);c.lineTo(x-3.4*s,yTip-L);c.lineTo(x+3.4*s,yTip-L);c.lineTo(x+1,yTip)});c.fillStyle=C.steel;c.fill();c.fillStyle=C.steel2;c.fillRect(x-1.2*s,yTip-L,1.6*s,L*.96);rr(c,x-7*s,yTip-L-54*s,14*s,58*s,5*s);c.fillStyle=C.wood3;c.fill();c.fillStyle=C.steel3;c.fillRect(x-7*s,yTip-L-2*s,14*s,5*s)}
+/* 蒸汽 */
+const PUFF=[];let puffImg=null,puffKey='';
+function steam(c,g,dt,amt,smoke){
+  if(still)return;if(puffKey!==C.steam){puffKey=C.steam;puffImg=document.createElement('canvas');puffImg.width=puffImg.height=64;const q=puffImg.getContext('2d'),r=q.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,`rgba(${C.steam},.5)`);r.addColorStop(1,`rgba(${C.steam},0)`);q.fillStyle=r;q.fillRect(0,0,64,64)}
+  steam.a=(steam.a||0)+dt*amt*.012;while(steam.a>1&&PUFF.length<46){steam.a--;PUFF.push({x:g.x+Math.random()*g.w,y:g.base-(Math.random()<.5?4:g.h+g.d*.4),v:.022+Math.random()*.03,r:g.small?10:17,l:0,m:1900+Math.random()*1700,s:Math.random()*6})}
+  for(let i=PUFF.length-1;i>=0;i--){const p=PUFF[i];p.l+=dt;if(p.l>p.m){PUFF.splice(i,1);continue}const u=p.l/p.m;p.y-=p.v*dt;p.x+=Math.sin(p.l*.002+p.s)*.25;const r=p.r*(1+u*2.6);c.globalAlpha=Math.sin(u*Math.PI)*(smoke?.8:.5);c.drawImage(puffImg,p.x-r,p.y-r*1.7,r*2,r*3.4)}c.globalAlpha=1;
+}
+/* 配菜 */
+function veg(c,g,t,k){const y=g.base,s=g.small?.58:1,it=[[.70,'cab'],[.80,'tofu'],[.90,'negi'],[.62,'tofu']];it.forEach(([u,n],i)=>{const a=smooth(i*.16,i*.16+.22,k);if(a<=0)return;const x=mix(g.px0,g.px1,u),yy=y-2-(1-a)*70*s-(still?0:Math.sin(t*.006+i)*1);
+  if(n==='tofu'){rr(c,x-24*s,yy-32*s,48*s,32*s,3);c.fillStyle='#fbf4e6';c.fill();c.fillStyle='#c98f4d';c.fillRect(x-24*s,yy-32*s,48*s,5*s);path(c,c=>{c.moveTo(x-24*s,yy-32*s);c.lineTo(x-14*s,yy-43*s);c.lineTo(x+34*s,yy-43*s);c.lineTo(x+24*s,yy-32*s)});c.fillStyle='#d9a35f';c.fill();path(c,c=>{c.moveTo(x+24*s,yy-32*s);c.lineTo(x+34*s,yy-43*s);c.lineTo(x+34*s,yy-9*s);c.lineTo(x+24*s,yy)});c.fillStyle='#e8d9bd';c.fill()}
+  if(n==='cab'){path(c,c=>{c.moveTo(x-34*s,yy);c.quadraticCurveTo(x-42*s,yy-34*s,x-12*s,yy-46*s);c.quadraticCurveTo(x+6*s,yy-60*s,x+22*s,yy-42*s);c.quadraticCurveTo(x+40*s,yy-30*s,x+30*s,yy)});c.fillStyle='#cfe08f';c.fill();path(c,c=>{c.moveTo(x-16*s,yy);c.quadraticCurveTo(x-10*s,yy-30*s,x+4*s,yy-40*s);c.quadraticCurveTo(x+10*s,yy-20*s,x+12*s,yy)});c.fillStyle='#f6f8e2';c.fill();c.strokeStyle='rgba(90,120,50,.5)';c.lineWidth=1.2;c.beginPath();c.moveTo(x-24*s,yy-8*s);c.lineTo(x-20*s,yy-32*s);c.moveTo(x+20*s,yy-8*s);c.lineTo(x+18*s,yy-34*s);c.stroke()}
+  if(n==='negi')for(let j=0;j<3;j++){const X=x+(j-1)*17*s,Y=yy-(j%2)*9*s;rr(c,X-8*s,Y-34*s,16*s,34*s,3);c.fillStyle='#f4f6e6';c.fill();c.fillStyle='rgba(120,160,70,.55)';c.fillRect(X-8*s,Y-34*s,16*s,9*s);oval(c,X,Y-34*s,8*s,3.4*s,'#dfe9b8');c.strokeStyle='#9fb86a';c.lineWidth=1;c.beginPath();c.ellipse(X,Y-34*s,4.4*s,1.8*s,0,0,TAU);c.stroke()}})}
+function bowl(c,g,x,y,egg,t,sauce){const s=g.small?.62:1;oval(c,x,y+2,58*s,6*s,'rgba(0,0,0,.22)');path(c,c=>{c.moveTo(x-74*s,y-46*s);c.quadraticCurveTo(x-62*s,y,x-24*s,y);c.lineTo(x+24*s,y);c.quadraticCurveTo(x+62*s,y,x+74*s,y-46*s)});c.fillStyle='#35557f';c.fill();oval(c,x,y-46*s,74*s,14*s,'#f4f1ea');oval(c,x,y-44*s,66*s,10.5*s,sauce||(egg>.5?'#f2b632':'#f8dc8a'));if(egg<=.5&&!sauce)oval(c,x+6*s,y-46*s,22*s,7*s,'#f0a41e');c.fillStyle='rgba(255,255,255,.75)';c.fillRect(x-62*s,y-26*s,124*s*.0+3,14*s)}
+</script>
+<script>
+/* ---------- 舞台控制 ---------- */
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const cite=s=>s.replace(/\[(\d+)\]/g,(_,n)=>`\u2060<a class="r" href="#ref-${n}" aria-label="参考文献 ${n}">${n}</a>`);
+const cv=$('#stage'),cx=cv.getContext('2d'),S={mi:0,si:-1,p:0,play:false,all:false,real:false,view:'meat',fl:null,cover:0,hold:0,hop:1,wait:false};
+let M,sim,G={},TX={},wallCv=null,last=0,seen=true,dirty=true;const SIMS={},TEX={};
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),bump=(a,b,c,d,x)=>smooth(a,b,x)*(1-smooth(c,d,x)),mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+
+function layout(){
+  const r=cv.getBoundingClientRect(),W=r.width,H=r.height,D=Math.min(2,devicePixelRatio||1),small=W<600;if(!W)return;
+  if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
+  const stv=small?13:20,tb=small?8:12,base=H-stv-(small?30:46)-tb-(M.thin?(M.pot?(small?6:22):(small?16:44)):0);let w,h;
+  if(M.thin){w=Math.min(W*.4,430);h=small?(M.pot?16:28):(M.pot?26:54)}
+  else{const s=Math.min((W-(small?62:150))/M.sim.W,(small?88:Math.min(166,H*.335))/M.sim.L,8.6);w=s*M.sim.W;h=s*M.sim.L}
+  const pw=M.thin?Math.min(W*(small?.88:.86),1080):0,x=M.thin?W/2-w-(small?5:16):(W-w)/2;
+  G={W,H,D,small,base,x,w,h,d:M.thin?(small?(M.pot?22:19):(M.pot?52:42)):(small?27:50),px0:M.thin?(W-pw)/2:x-(small?10:40),px1:M.thin?(W+pw)/2:x+w+(small?10:40),ry:small?25:M.thin?56:44,wall:small?22:36,fl:small?9:18,tb,stove:stv,xB:W/2+(small?5:16)};
+  wallCv=document.createElement('canvas');wallCv.width=cv.width;wallCv.height=cv.height;const q=wallCv.getContext('2d');q.scale(D,D);wall(q,W,H,small);
+  const key=[S.mi,Math.round(w),Math.round(h),D].join();
+  if(!TEX[key]){const k=Math.min(D,940/w),fw=Math.round(w*k),fh=Math.round(h*k),fd=Math.round(G.d*1.08*k),hm=h/w*M.sim.W,o={fat:M.sim.fat*(M.sim.fat>.3?.93:1),cap:M.sim.cap};
+    TEX[key]={front:marble(fw,fh,M.sim.W,hm,{...o,seed:M.seed,kx:M.thin?.8:1.15,ky:M.thin?.7:.5}),F:[0,1].map(i=>marble(fw,fd,M.sim.W,M.thin?20:23,{...o,seed:M.seed+31+i*7,kx:M.thin?.8:1,ky:1}))}}
+  TX=TEX[key];dirty=true;
+}
+function load(mi){S.mi=mi;M=METHODS[mi];sim=SIMS[mi]||(SIMS[mi]=makeSim(M.sim));layout();S.si=-1;S.p=0;S.play=S.all=false;S.cover=still?1:0;S.fl=null;PUFF.length=0;place()}
+const place=()=>$('#calls').style.setProperty('--cy',`calc(100% - ${Math.round(cv.offsetTop+G.base-G.h-G.d-(G.small?10:20))}px)`);
+
+/* 某一时刻肉的样子 */
+const frameAt=t=>clamp(Math.round(t),0,sim.frames.length-1);
+function faceOf(i,fi,over){
+  const[a,b]=sim.frames[fi],me=sim.meta[fi],nx=sim.nx,j=i?sim.ny-1:0,j2=i?Math.floor(sim.ny*.78):Math.floor(sim.ny*.22),m=nx>>1;
+  const T=a[j*nx+m],Tm=b[j*nx+m],B=me[i?'B1':'B0'],tx=TX.F[i],key=[T>>1,Tm>>1,B.toFixed(2)].join();
+  if(tx.key!==key){tx.key=key;paintFace(tx,T,Tm,B)}return{cv:tx.cv,q:a[j2*nx+m],T,Tm,B};
+}
+function meat(o){ // 画主角
+  const fi=frameAt(o.t),me=sim.meta[fi],down=o.down??me.down,up=1-down,fk=[fi,S.view,C.dark].join();
+  if(TX.front.key!==fk){TX.front.key=fk;paintSection(TX.front,sim,fi,S.view,C.dark)}
+  const top=faceOf(up,fi),bot=o.u!=null?faceOf(down,fi).cv:null,juice=S.view==='meat'&&top.Tm>58?smooth(48,62,top.q):0;
+  drawSteak(cx,G,{x:o.x??G.x,y:G.base-(o.dy||0),w:G.w,h:G.h,d:G.d,thin:M.thin,front:TX.front.cv,face:top.cv,next:bot,sheen:top.Tm>96?.07:.28,inv:down===0,u:o.u,lift:G.small?46:84,over:(c,x,y,w,d)=>{
+    if(o.pepper)grains(c,G,x,y,w,d,o.pepper,'pepper');if(o.salt)grains(c,G,x,y,w,d,o.salt,'salt');if(o.sugar)grains(c,G,x,y,w,d,o.sugar,'sugar');
+    if(o.wet)beads(c,x,y,w,d,o.wet,'rgba(255,226,228,.62)');if(juice)beads(c,x,y,w,d,juice,me.p<57?'rgba(176,58,52,.62)':'rgba(226,170,120,.72)');
+    if(o.glaze){c.fillStyle=`rgba(120,34,10,${.42*o.glaze})`;c.fillRect(x,y-d*1.1,w,d*1.2);c.fillStyle=`rgba(255,236,210,${.28*o.glaze})`;c.fillRect(x+w*.12,y-d*.72,w*.4,d*.1)}
+    if(o.egg){c.fillStyle='rgba(248,190,60,.55)';c.fillRect(x,y-d*1.1,w,d*1.2)}}});
+  const X=o.x??G.x,Y=G.base-(o.dy||0)-G.h;for(const k of['pepper','salt','sugar'])if(o[k]>0&&o[k]<1.05)grains(cx,G,X,Y,G.w,G.d,o[k],k,true);
+  return me;
+}
+function isotherms(t){ // 等温线
+  const fi=frameAt(t),[A]=sim.frames[fi],{nx,ny}=sim,down=sim.meta[fi].down;cx.save();frontPath(cx,G.x,G.base,G.w,G.h,M.thin);cx.clip();cx.lineWidth=1.3;cx.font=`600 ${G.small?10:12}px "Noto Sans SC","Noto Sans CJK SC",sans-serif`;
+  for(const L of[52,63,75,100])for(const half of[0,1]){const pts=[];for(let i=0;i<nx;i++){let y=null;for(let k=0;k<ny/2-1;k++){const j=half?ny-1-k:k,j2=half?j-1:j+1,a=A[j*nx+i],b=A[j2*nx+i];if(a>=L&&b<L){y=(j+.5+(half?-1:1)*(a-L)/(a-b||1))/ny;break}}if(y!=null)pts.push([G.x+(i+.5)/nx*G.w,down===0?G.base-y*G.h:G.base-G.h+y*G.h])}
+    if(pts.length<6)continue;cx.strokeStyle=C.dark?'rgba(20,16,40,.8)':'rgba(255,255,255,.95)';cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));cx.stroke();const q=pts[Math.floor(pts.length*(.62+(L%7)*.035))];if(q){cx.fillStyle=C.dark?'#17122e':'#fff';cx.fillText(L+'°',q[0],q[1]-2.5)}}
+  cx.restore();
+}
+function cable(){ // 有线探针
+  const m=$('#meter').getBoundingClientRect(),r=cv.getBoundingClientRect(),x0=m.left-r.left+m.width*.62,y0=m.bottom-r.top,y=G.base-G.h/2,x1=G.x+G.w+(G.small?7:20),tip=G.x+G.w*.52;
+  cx.strokeStyle=C.dark?'#aab3b7':'#4b565b';cx.lineWidth=G.small?1.6:2.4;cx.beginPath();cx.moveTo(x0,y0-2);cx.bezierCurveTo(x0,y0+(y-y0)*.7,x1+(G.small?10:70),y-(G.small?4:30),x1+(G.small?3:12),y);cx.stroke();
+  rr(cx,x1-(G.small?3:6),y-(G.small?3.5:6),G.small?9:20,G.small?7:12,3);cx.fillStyle=C.dark?'#e1e6e8':'#20272a';cx.fill();line(cx,x1,y,tip,y,'rgba(255,255,255,.85)',G.small?2.6:4);line(cx,x1,y,tip,y,C.steel3,G.small?1.3:2.2);oval(cx,tip,y,G.small?3:4.6,G.small?3:4.6,'#fff');oval(cx,tip,y,G.small?1.7:2.8,G.small?1.7:2.8,'#4a35a8');
+}
+function slices(t,p){ // 切片：先把整块画进缓冲，再分条移动
+  const n=6,w=G.w,pad=6,D=G.D,bh=G.h+G.d+16,b=slices.cv||(slices.cv=document.createElement('canvas'));b.width=(w+pad*2)*D;b.height=bh*D;
+  const fi=frameAt(t);meat({t});const sx=(G.x-pad)*D,sy=(G.base-G.h-G.d-10)*D;
+  // 只截牛排：重新画到缓冲
+  const bc=b.getContext('2d'),keep=cx;bc.setTransform(D,0,0,D,-(G.x-pad)*D,-(G.base-G.h-G.d-10)*D);const fr=TX.front.cv,up=1-sim.meta[fi].down;drawSteak(bc,G,{x:G.x,y:G.base,w,h:G.h,d:G.d,thin:M.thin,front:fr,face:TX.F[up].cv,sheen:.07,inv:sim.meta[fi].down===0});
+  return{b,n,pad,bh};
+}
+function draw(ts,dt){
+  if(!G.W)return;const st=S.si<0?null:M.steps[S.si],p=S.p,c=cx,g=G,D=g.D;
+  c.setTransform(1,0,0,1,0,0);c.drawImage(wallCv,0,0);c.setTransform(D,0,0,D,0,0);
+  let env,act,t,prev=0;
+  if(!st){t=M.cover*ease(S.cover);act='cover';const on=sim.meta[frameAt(t)].on;env=M.id==='grill'?'grill':M.pot?'pot':on==='rest'?'board':on==='sauce'?'sauce':on==='water'?'water':'pan'}
+  else{for(let i=0;i<S.si;i++)if(M.steps[i].t)prev=M.steps[i].t[1];env=st.env;act=st.act;t=st.t?mix(st.t[0],st.t[1],act==='lay'?clamp((p-.1)/.9,0,1):p):prev;if(act==='simmer'&&sim.meta[frameAt(t)].on==='rest')env='board'}
+  if(act==='oven'&&p>.7)env='pan';
+  if(S.env!==env){S.env=env;PUFF.length=0;S.hop=act==='lay'||act==='cover'||still?1:0}S.hop=Math.min(1,S.hop+dt/320);
+  if(S.fl!=null)t=S.flipT-1;const fi=frameAt(t),me=sim.meta[fi],heat=st?(st.heat??.7):M.pot?.6:.72,drop=(1-ease(S.hop))*(g.small?38:70),fl=S.fl!=null?ease(S.fl):null;
+  let cook=0,amt=0,over=null,showSteak=true;const O={t,u:fl,dy:drop};
+  if(M.id==='pan'&&S.si>=1&&t<240)O.pepper=act==='dry'?(p-.62)/.36:2;
+  // 背景层
+  if(env==='fridge')fridge(c,g,g.W,g.H);
+  if(env==='board'||env==='bowl')board(c,g,g.W,g.H);
+  if(env==='grill')grill(c,g,g.W,g.H,ts,{oiled:S.si<0||S.si>1||(act==='oil'&&p>.45)});
+  const pan=env==='pan'||env==='sauce'||env==='pot'||env==='water'||env==='oven';
+  if(env==='oven'){const x0=g.px0-(g.small?14:60),x1=g.px1+(g.small?14:60),y0=g.base-g.h-g.d-(g.small?6:16),y1=g.H-g.stove;rr(c,x0-8,y0-8,x1-x0+16,y1-y0+8,[10,10,0,0]);c.fillStyle=C.iron;c.fill();const gr=c.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,'#6d2f16');gr.addColorStop(1,'#2a1712');c.fillStyle=gr;c.fillRect(x0,y0,x1-x0,y1-y0);const k=.4+.6*ease(p/.6);for(const y of[y0+9,y1-9])line(c,x0+16,y,x1-16,y,`rgba(255,${120+60*k|0},70,${k})`,g.small?3:5);c.strokeStyle='rgba(220,200,190,.5)';c.lineWidth=2;c.beginPath();for(let i=0;i<9;i++){const x=mix(x0+8,x1-8,i/8);c.moveTo(x,g.base+g.tb+2);c.lineTo(mix(x,(x0+x1)/2,.12),g.base-g.ry*.6)}c.moveTo(x0+2,g.base+g.tb+2);c.lineTo(x1-2,g.base+g.tb+2);c.stroke()}
+  const deep=env==='water'?(g.h*1.12+(g.small?8:14))/g.wall:M.pot?.92:1;
+  if(pan){if(env!=='oven')handle(c,g,{ears:M.pot||env==='water',deep});panBack(c,g,{deep,hot:act==='preheat'?ease(p)*.9:act==='oven'?.8*ease(p/.6):0})}
+  let liq=null;
+  if(env==='water')liq={lh:g.h*1.12,top:C.dark?'rgba(120,170,190,.55)':'rgba(170,212,226,.78)',side:C.dark?'rgba(120,170,190,.5)':'rgba(160,206,222,.7)',bub:'rgba(255,255,255,.55)',boil:1,cover:1};
+  if(env==='sauce'){const k=clamp((t-125)/805,0,1),gz=act==='glaze'?ease(p):0;liq={lh:g.h*mix(.5,.17,Math.pow(k,.8)),top:gz>.4?'#7c2a12':'#7d4420',side:gz>.4?'rgba(128,40,16,.95)':`rgba(${mix(142,106,k)|0},${mix(84,46,k)|0},${mix(40,18,k)|0},.93)`,bub:gz>.4?'rgba(206,92,48,.7)':'rgba(214,160,104,.6)',boil:t<165?0:t<210?.25:1,big:1+k*.9}}
+  if(env==='pot'&&!['suet','sear'].includes(act)){const k=act==='season'?ease((p-.38)/.4):act==='cover'?ease((t-10)/5):1;if(k>.01)liq={lh:(g.small?14:24)*(act==='veg'?.8:act==='yonezawa'?.45:.6)*k,top:'#5f3014',side:'rgba(92,44,16,.93)',bub:'rgba(210,150,92,.62)',boil:act==='taste'?.4:.9*k}}
+  if(liq){liq.x0=g.x+3;liq.x1=g.x+g.w-3;liquid(c,g,liq,ts,false)}
+  // 主角
+  if(['preheat','oven','zones','oil','suet'].includes(act))showSteak=false;
+  if(showSteak){
+    const cooking=(env==='pan'||env==='pot'||env==='grill')&&t>0;
+    if(act==='lay'&&p<.1){const k=ease(p/.1);O.dy=(1-k)*(g.small?56:100)}
+    if(act==='mix')O.x=g.x-(g.small?16:58);
+    if(act==='salt'){O.salt=p/.42;O.wet=bump(.42,.6,.74,.95,p)}
+    if(act==='dip')O.dy=(1-ease(p/.22)+ease((p-.78)/.2))*(g.small?46:86);
+    if(act==='place'){O.dy=(1-ease(p/.35))*(g.small?46:84)}
+    if(act==='move'){O.u=p<.72&&!still?ease(p/.72):null;O.down=p<.72?0:1;O.x=mix(g.x,g.xB,ease(p/.72));O.t=t=45}
+    if(act==='sear2'){O.x=g.xB;O.dy=ease((p-.84)/.14)*(g.small?40:74)}
+    if(act==='season')O.sugar=(p)/.42;
+    if(act==='taste'){O.dy=ease(p/.35)*(g.small?40:66)}
+    if(act==='glaze')O.glaze=ease(p);if(M.id==='simmer'&&act==='slice')O.glaze=.8;
+    if(act==='egg'){O.x=g.x-(g.small?4:20);O.dy=(g.small?30:52)+(g.small?28:48)*(1-bump(.2,.38,.5,.66,p));O.egg=p>.36}
+    if(act==='yonezawa')O.dy=g.small?25:42;
+    if(cooking&&S.view==='meat'){const ok=smooth(5,M.thin?20:220,t),x=O.x??g.x;oval(c,x+g.w/2,g.base-2,g.w/2+(g.small?8:18)+ok*(g.small?8:22),(g.small?5:9)+ok*4,env==='grill'?'rgba(0,0,0,.25)':`rgba(226,170,84,${.18+.3*ok})`)}
+    else if(!liq)oval(c,(O.x??g.x)+g.w/2,g.base-1,g.w/2+6,g.small?5:9,'rgba(40,20,14,.20)');
+    if(act==='sheets'){for(let i=0;i<4;i++){const xx=mix(g.px0+(g.small?4:20),g.px1-g.w-(g.small?4:30),i/3*.4);meat({t:0,x:xx,dy:i*(g.small?6:10)+(1-ease((p-i*.16)/.2))*50,down:0})}veg(c,{...g,base:g.base},0,.99)}
+    else if(act==='zoo'){zoo(t)}
+    else if(act==='slice'){const q=slices(t,p);c.setTransform(1,0,0,1,0,0);c.drawImage(wallCv,0,0);c.setTransform(D,0,0,D,0,0);board(c,g,g.W,g.H);oval(c,g.x+g.w/2,g.base-1,g.w/2+10,g.small?5:9,'rgba(40,20,14,.2)');const n=q.n,sw=(g.w+q.pad*2)/n,cut=k=>ease((p-.06-(n-1-k)*.13)/.09);
+      let push=0;const off=[];for(let k=n-1;k>=0;k--){off[k]=0}for(let k=1;k<n;k++){off[k]=off[k-1]+cut(k)*(g.small?3.4:9)}const sh=off[n-1]/2;
+      for(let k=0;k<n;k++){const a=k?cut(k)*(g.small?.02:.035)*k/n:0;c.save();c.translate(g.x-q.pad+k*sw+off[k]-sh,g.base);c.rotate(a);c.drawImage(q.b,k*sw*D,0,sw*D,q.b.height,0,-(g.h+g.d+10),sw,q.bh);if(k&&cut(k)>.3){c.fillStyle='rgba(120,30,30,.16)';c.fillRect(0,-g.h,1.4,g.h)}c.restore()}
+      if(p<.8){const k=clamp(n-1-Math.floor((p-.02)/.13),1,n-1),f=((p-.02)/.13)%1,x=g.x-q.pad+k*sw+off[k]-sh-2,dn=f<.55?ease(f/.55):1-ease((f-.55)/.45);knife(c,g,x,mix(g.base-g.h-g.d-8,g.base-2,dn),g.h+g.d+(g.small?22:44))}
+    }
+    else{meat(O);if(S.view==='heat'&&O.u==null&&!O.dy&&O.x==null)isotherms(t)}
+  }
+  if(act==='veg'||act==='yonezawa')veg(c,g,ts,act==='veg'?p*1.25:1);
+  if(act==='yonezawa'){const s=g.small?.58:1;for(let i=0;i<4;i++){const x=g.x+g.w*(.14+i*.24);path(c,c=>{c.moveTo(x-34*s,g.base-2);c.quadraticCurveTo(x-40*s,g.base-38*s,x,g.base-44*s);c.quadraticCurveTo(x+40*s,g.base-36*s,x+32*s,g.base-2)});c.fillStyle=i%2?'#cfe08f':'#dcebaa';c.fill();line(c,x,g.base-3,x+2,g.base-34*s,'#f6f8e2',7*s)}}
+  // 前景层
+  if(liq)liquid(c,g,liq,ts,true);
+  if(pan){panFront(c,g,{deep})}
+  if(env==='grill')grate(c,g);
+  if(pan&&env!=='oven')flames(c,g,g.W,g.H,act==='simmer'&&t<160?.4:heat,ts);
+  stove(c,g.W,g.H,g);
+  // 接触线气泡
+  cook=['lay','flip','probe','sear','cover'].includes(act)&&(env==='pan'||env==='pot')&&t>0&&fl==null&&O.dy<4?clamp(me.ev/5,.15,1):0;
+  if(cook&&S.view==='meat'){const q=rng(still?2:(ts/95|0)),n=g.small?22:46;for(let i=0;i<n;i++){const x=g.x+6+q()*(g.w-12),r=(.8+q()*2.6)*(g.small?.7:1)*(.6+cook*.6);oval(c,x,g.base-r*.6-q()*2,r,r*.9,q()<.5?'rgba(255,246,226,.85)':'rgba(242,196,120,.7)')}
+    if(!still)for(let i=0;i<4*cook;i++){const x=q()<.5?g.x-4-q()*16:g.x+g.w+4+q()*16;oval(c,x,g.base-6-q()*q()*(g.small?26:52),1.1,1.1,'#e9b45c')}}
+  amt=env==='board'?(t>0?.35:0):env==='fridge'||act==='zones'||env==='oven'||act==='preheat'?0:env==='sauce'||env==='water'?.9:act==='yonezawa'?1.2:act==='egg'?.3:t>0?.35+cook*.7:0;
+  if(env==='grill'&&t>8&&t<60&&act!=='zoo'){const x=(O.x??g.x)+g.w*.5,f=still?.5:(ts/620)%1;for(const k of[-.28,.05,.33]){const v=(f+k+1)%1,y=mix(g.base+3,g.H-g.stove-12,v*v);oval(c,x+g.w*k,y,g.small?1.5:2.3,g.small?2.4:3.8,'#ffe2a6')}if(!still&&f<.3){path(c,c=>{const X=x+g.w*.05,Y=g.H-g.stove-10,h=(g.small?20:40)*Math.sin(f/.3*Math.PI);c.moveTo(X-8,Y);c.quadraticCurveTo(X-9,Y-h*.6,X,Y-h);c.quadraticCurveTo(X+9,Y-h*.6,X+8,Y)});c.fillStyle='rgba(255,190,90,.8)';c.fill()}}
+  // 工具
+  if(act==='dry'&&p<.64){const k=p<.22?ease(p/.22):p<.46?1:1-ease((p-.46)/.18);towel(c,g,g.x,g.base-g.h,g.w,g.d,k,p>.3?1:0)}
+  if(act==='mix')bowl(c,g,g.px1-(g.small?16:6),g.base-3,2,ts,'#7d4420');
+  if(act==='egg')bowl(c,g,g.x+g.w*.55,g.base-3,p>.36?1:0,ts);
+  if(act==='lay'&&p<.13)tongs(c,g.x+g.w,g.base-O.dy,g.h,g,ease((p-.09)/.04));
+  if((fl!=null&&!M.pot)||(act==='move'&&p<.72)){const u=O.u??0;tongs(c,(O.x??g.x)+g.w,g.base-g.d/2*smooth(.2,.8,u)-Math.sin(u*Math.PI)*(g.small?46:84)-g.h*.2*Math.sin(u*Math.PI),g.h*(1-.4*Math.sin(u*Math.PI)),g,0)}
+  if(act==='lift'&&p<.6)tongs(c,g.x+g.w,g.base-drop,g.h,g,ease((p-.45)/.12));
+  if(act==='place'&&p<.42)tongs(c,g.x+g.w,g.base-O.dy,g.h,g,ease((p-.34)/.08));
+  if(act==='sear2'&&p>.8)tongs(c,g.xB+g.w,g.base-O.dy,g.h,g,1-ease((p-.8)/.05));
+  if(act==='taste'||act==='egg'||(fl!=null&&M.pot))sticks(c,(O.x??g.x)+g.w-6,g.base-(O.dy||0)-g.h/2,g);
+  if(act==='preheat'&&p>.5){const q=rng(4);for(let i=0;i<5;i++){const k=1-ease((p-.5)/.46)*(.6+q()*.4),x=g.x+g.w*(.2+.6*((q()+ts*.00023*(1+q()))%1)),r=(g.small?3.4:6.5)*Math.max(0,k);oval(c,x,g.base-r-4-Math.abs(Math.sin(ts*.012+i*2))*7,r,r*.9,C.dark?'#bfe4f2':'#8cc7dc');oval(c,x-r*.3,g.base-r-6-Math.abs(Math.sin(ts*.012+i*2))*7,r*.3,r*.3,'#fff')}amt=.5}
+  if(act==='oil'||act==='suet'){const k=(1-Math.cos(p*Math.PI*3))/2,x=mix(g.px0+(g.small?40:90),g.px1-(g.small?60:140),k),s=g.small?.6:1,z=act==='suet'?1-.4*p:1;if(act==='suet'){oval(c,mix(g.px0,x,.5)+20*s,g.base-g.ry*.3,Math.abs(x-g.px0)*.5,g.ry*.22,'rgba(255,222,150,.28)')}rr(c,x-24*s*z,g.base-(26*z)*s-1,48*s*z,26*s*z,4);c.fillStyle='#fdf2e2';c.fill();c.fillStyle='#e9c79a';c.fillRect(x-24*s*z,g.base-5*s,48*s*z,4*s);path(c,c=>{c.moveTo(x-24*s*z,g.base-26*s*z);c.lineTo(x-14*s*z,g.base-36*s*z);c.lineTo(x+32*s*z,g.base-36*s*z);c.lineTo(x+24*s*z,g.base-26*s*z)});c.fillStyle='#fffaf0';c.fill();tongs(c,x+22*s,g.base,30*s,g,0);amt=.5}
+  if(act==='season'&&p>.34&&p<.82){const x=g.x+g.w+(g.small?16:40),k=ease((p-.34)/.06)*(1-ease((p-.76)/.06));c.strokeStyle='rgba(74,32,12,.92)';c.lineWidth=(g.small?3:5)*k;c.beginPath();c.moveTo(x+(g.small?26:52),g.base-(g.small?110:200));c.quadraticCurveTo(x+4,g.base-(g.small?96:170),x,g.base-6);c.stroke();rr(c,x+(g.small?20:44),g.base-(g.small?128:230),g.small?30:52,g.small?24:42,4);c.fillStyle='#5a2a10';c.fill();c.fillStyle='#fff4ea';c.fillRect(x+(g.small?24:50),g.base-(g.small?121:219),g.small?22:40,g.small?10:18);c.fillStyle='#5a2a10';c.font=`700 ${g.small?8:14}px "Noto Sans SC","Noto Sans CJK SC",sans-serif`;c.textAlign='center';c.fillText('酱油',x+(g.small?35:70),g.base-(g.small?113:205));c.textAlign='left'}
+  const pr=!M.thin&&fl==null&&S.view&&(act==='cover'||['probe','rest','simmer','glaze','lift'].includes(act)||(st&&st.probe&&p>st.probe))&&O.dy<3&&(act!=='simmer'||env!=='x');if(pr&&S.hop>=1)cable();
+  steam(c,g,dt,amt,false);
+  if(env==='fridge'&&!still){/* 冷气安静，不加动效 */}
+  leaders(st,me,act,O,t,fl);meter(st,me,env,act,t,p);
+  if(AU)sizzle(cook||(env==='sauce'?.35:env==='grill'&&t>0&&act!=='zoo'?.3:0),me.Tp);
+}
+function zoo(t){ // 三种肉、三种火
+  const g=G,k=g.small?.72:.8,ws=g.w*k,hs=g.h*.9;if(!TX.z)TX.z=[[.10,5],[.5,9],[.22,15]].map(([f,s])=>({f:marble(260,60,60,14,{fat:f,cap:0,seed:s,kx:.8,ky:.7}),t:marble(260,34,60,20,{fat:f,cap:0,seed:s+3,kx:.8,ky:1})}));
+  const X=[.5,.82,.17].map(u=>mix(g.px0,g.px1,u)),hh=[.7,.85,1.25],fr=[58,52,40];X.forEach((x,i)=>{const z=TX.z[i];if(!z.done){z.done=1;paintSection(z.f,sim,fr[i],'meat',false);const me=sim.meta[fr[i]];paintFace(z.t,60,i<2?150:60,i<2?.7:0)}drawSteak(cx,g,{x:x-ws*.42,y:g.base,w:ws*.84,h:hs*hh[i]*.9,d:g.d*.8,thin:1,front:z.f.cv,face:z.t.cv,inv:false})});
+}
+/* 图上标注 */
+const ANC={face:o=>[o.x+G.w*.42,o.y-G.h-G.d*.45],crustT:o=>[o.x+G.w*.14,o.y-G.h+(G.small?3:5)],greyT:o=>[o.x+G.w*.45,o.y-G.h*.80],greyB:o=>[o.x+G.w*.78,o.y-G.h*.17],core:o=>[o.x+G.w*.6,o.y-G.h*.5],line:o=>[o.x+G.w*.5,o.y-G.h*.22],edge:o=>[o.x+G.w*.04,o.y-G.h*.14],oil:o=>[o.x-(G.small?4:12),G.base-3],pan:o=>[G.x+G.w*.5,G.base-G.ry*.45],sauce:o=>[M.pot?G.x+G.w+(G.small?20:50):G.px0+(G.small?2:10),G.base-(G.small?6:12)],drip:o=>[o.x+G.w*.8,G.base+(G.small?16:26)],bowl:o=>[G.px1-(G.small?16:6),G.base-(G.small?31:48)],zL:()=>[mix(G.px0,G.px1,.08),G.base+(G.small?18:30)],zM:()=>[mix(G.px0,G.px1,.5),G.base+(G.small?18:30)],zR:()=>[mix(G.px0,G.px1,.92),G.base+(G.small?18:30)],zA:()=>[mix(G.px0,G.px1,.17),G.base-G.h*.5],zB:()=>[mix(G.px0,G.px1,.5),G.base-G.h*.3],zC:()=>[mix(G.px0,G.px1,.82),G.base-G.h*.35],spotA:()=>[G.x+G.w*.4,G.base-G.ry*.35],spotB:()=>[G.xB+G.w*.55,G.base-G.ry*.35]};
+let callKey='';
+function leaders(st,me,act,O,t,fl){
+  const L=(st?st.calls:M.coverCalls).filter(c=>!(c[0]==='sauce'&&S.env==='board')&&S.p>=(c[3]||0)),box=$('#calls'),show=fl==null&&S.hop>=1&&(st?S.p>.3||!S.play:S.cover>=1)&&act!=='slice';
+  const txt=show?L.map(c=>[c[1],c[2](me)]):[],key=JSON.stringify([txt,Math.round(G.W),S.mi]);
+  if(key!==callKey){callKey=key;box.innerHTML=txt.map(([s,t])=>`<span class="s${s}">${t}</span>`).join('')}
+  if(!show)return;const r=cv.getBoundingClientRect(),o={x:O.x??G.x,y:G.base-(O.dy||0)};
+  [...box.children].forEach((e,i)=>{const b=e.getBoundingClientRect(),a=ANC[L[i][0]](o),x0=clamp(a[0],b.left-r.left+8,b.right-r.left-8),y0=b.bottom-r.top+1;cx.lineCap='round';line(cx,x0,y0,a[0],a[1],C.halo,G.small?3.4:4.6);line(cx,x0,y0,a[0],a[1],C.vio,G.small?1.3:1.8);oval(cx,a[0],a[1],G.small?3.4:5,G.small?3.4:5,C.halo);oval(cx,a[0],a[1],G.small?2.2:3.2,G.small?2.2:3.2,C.vio);cx.lineCap='butt'});
+}
+let mKey='';
+function meter(st,me,env,act,t,p){
+  let a=[['中心',f0(me.p),'°C']],b;const cold=!t&&!(st&&st.t);
+  if(act==='preheat')b=['锅面',f0(mix(24,235,ease(p))),'°C'];else if(act==='oven')b=['锅面',f0(mix(24,218,ease(p/.65))),'°C'];
+  else if(env==='pan'||env==='pot')b=['锅面',f0(act==='suet'?mix(24,205,ease(p)):me.Tp),'°C'];else if(env==='sauce')b=['煮汁',t<165?55:t<210?82:100,'°C'];else if(env==='water')b=['水',98,'°C'];else if(env==='fridge')b=['冰箱',4,'°C'];else if(env==='grill')b=['炭火',act==='zones'?'看火区':'中火',''];else b=['室温',22,'°C'];
+  let d;if(S.real&&st&&S.play&&!S.wait&&st.t&&st.t[1]>st.t[0])d=['本步还剩',mmss((1-p)*(st.t[1]-st.t[0])+.9),''];else if(S.wait)d=['做好后','点下一步',''];else d=['用时',t>0?mmss(t):'0:00',''];
+  if(cold&&act!=='cover')a=[['中心',M.sim.T0,'°C']];
+  const h=[a[0],b,d].map(([l,v,u])=>`<div><span>${l}</span><b${String(v).length>5?' class="long"':''}>${v}</b><i>${u}</i></div>`).join('');if(h!==mKey){mKey=h;$('#meter').innerHTML=h}
+}
+/* 推进时间 */
+const nextFlip=(a,b)=>{const i0=Math.floor(a),i1=Math.min(sim.meta.length-1,Math.ceil(b));for(let i=i0;i<i1;i++)if(sim.meta[i].down!==sim.meta[i+1].down&&i+1>a+.01&&i+1<=b+.01)return i+1;return null};
+function advance(dt){
+  if(!sim.done){sim.run(9);dirty=true}
+  if(S.si<0){if(S.cover<1&&(sim.done||sim.frames.length>M.cover*ease(S.cover)+30)){S.cover=Math.min(1,S.cover+dt/1900);dirty=true}return}
+  if(!S.play||S.wait)return;dirty=true;const st=M.steps[S.si];
+  if(S.fl!=null){S.fl+=dt/(st.act==='flip'||st.act==='lay'?620:560);if(S.fl>=1){S.fl=null;S.p=Math.min(1,S.pAfter+(S.real&&st.t?.6/(st.t[1]-st.t[0]):0))}else return}
+  if(S.hold>0){S.hold-=dt;if(S.hold<=0){if(S.all&&S.si<M.steps.length-1)go(S.si+1,true);else{S.play=S.all=false;ui()}}return}
+  if(!sim.done&&st.t&&sim.frames.length<st.t[1])return;
+  const real=S.real&&st.t&&st.t[1]>st.t[0],dur=real?st.t[1]-st.t[0]:st.dur,p2=Math.min(1,S.p+dt/1000/dur);
+  if(st.t&&st.act!=='move'){const T=q=>mix(st.t[0],st.t[1],st.act==='lay'?clamp((q-.1)/.9,0,1):q),f=nextFlip(T(S.p),T(p2));if(f!=null&&f<st.t[1]-.5&&!still){S.pAfter=Math.max(p2,S.p+1e-4);S.fl=0;S.flipT=f;if(S.real)chime(1);const q=(f-.6-st.t[0])/(st.t[1]-st.t[0]);S.p=Math.max(0,q<S.p-.02?S.p:q);return}}
+  S.p=p2;if(p2>=1){if(S.real){chime(2);if(!st.t&&S.si<M.steps.length-1){S.wait=true;ui();return}}S.hold=S.real?60:700}
+}
+/* 声音：蒸发越猛，油声越响 */
+let AU=null;
+function audio(on){if(!on){if(AU){AU.ctx.close();AU=null}return}try{const A=new(window.AudioContext||window.webkitAudioContext)(),n=A.createBuffer(1,A.sampleRate*3,A.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++){d[i]=(Math.random()*2-1)*.35;if(Math.random()<.0016)for(let k=0;k<90&&i+k<d.length;k++)d[i+k]+=(Math.random()*2-1)*(1-k/90)*1.4}const s=A.createBufferSource();s.buffer=n;s.loop=true;const f=A.createBiquadFilter();f.type='bandpass';f.frequency.value=4200;f.Q.value=.5;const g=A.createGain();g.gain.value=0;s.connect(f).connect(g).connect(A.destination);s.start();AU={ctx:A,g,f}}catch(e){AU=null}}
+function sizzle(k,Tp){AU.g.gain.setTargetAtTime(S.play||S.si<0?.16*k:0,AU.ctx.currentTime,.12);AU.f.frequency.setTargetAtTime(2600+clamp((Tp-140)*22,0,3600),AU.ctx.currentTime,.3)}
+function chime(n){if(!AU)return;const A=AU.ctx;for(let i=0;i<n;i++){const o=A.createOscillator(),g=A.createGain(),t=A.currentTime+i*.22;o.frequency.value=i%2?1174:880;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(A.destination);o.start(t);o.stop(t+.55)}}
+</script>
+<script>
+/* ---------- 页面：烧法、卡片、控制 ---------- */
+{
+const track=$('#track'),fu=$('.fuda'),LBL={hand:'手',see:'看',hear:'听',smell:'闻',touch:'触',why:'因',no:'忌',fix:'救'};
+fu.innerHTML=METHODS.map((m,i)=>`<button id="m-${m.id}" data-i="${i}" aria-pressed="false" aria-label="${m.name}">${m.plaque}</button>`).join('');
+const card=(st,i)=>`<article data-i="${i}" id="step-${i}"><h3>${i+1}　${st.h}</h3>${st.fig.length?`<div class="k">${st.fig.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`:'<div class="k"></div>'}<p>${cite(st.do)}</p><dl>${(st.list||[]).map(([a,b])=>`<div style="grid-template-columns:84px 1fr"><dt style="all:unset;font-weight:700">${a}</dt><dd>${cite(b)}</dd></div>`).join('')}${Object.keys(LBL).filter(k=>st[k]).map(k=>`<div><dt class="${k}">${LBL[k]}</dt><dd>${cite(st[k])}</dd></div>`).join('')}</dl></article>`;
+function cards(){
+  track.innerHTML=`<article class="prov" data-i="-1"><h3>${M.name}</h3><p><strong>出处</strong>　${cite(M.from)}</p><p>${cite(M.why)}</p><dl>${M.spec.map(([a,b])=>`<div><dt>${a}</dt><dd>${cite(b)}</dd></div>`).join('')}</dl><small>${cite(M.note)}</small></article>`+M.steps.map(card).join('');
+  $('#tl').innerHTML=`<button data-i="-1" aria-label="出处与用料"><i></i><span class="t">出处与用料</span><span class="n">出处</span></button>`+M.steps.map((s,i)=>`<button data-i="${i}" aria-label="第 ${i+1} 步，${s.h}"><i></i><span class="t">${i+1} ${s.h}</span><span class="n">${i+1}</span></button>`).join('');
+}
+let prog=0;
+const toCard=(i,inst)=>{const a=track.children[i+1];if(!a)return;prog=performance.now()+(inst?80:900);track.scrollTo({left:a.offsetLeft-track.offsetLeft,behavior:inst||still?'auto':'smooth'})};
+globalThis.ui=()=>{
+  $$('#tl button').forEach(b=>{const i=+b.dataset.i;if(i===S.si)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  [...track.children].forEach(a=>a.classList.toggle('on',+a.dataset.i===S.si));$('#play').textContent=S.play&&S.all?'暂停':S.si<0||S.si>=M.steps.length-1&&S.p>=1?'播放全程':'继续播放';
+  $('#prev').disabled=S.si<0;$('#next').disabled=S.si>=M.steps.length-1;dirty=true};
+globalThis.go=(i,all,scroll=true)=>{S.si=clamp(i,-1,M.steps.length-1);S.p=0;PUFF.length=0;S.fl=null;S.hold=0;S.wait=false;S.all=!!all;S.play=S.si>=0;if(still&&!S.real&&S.si>=0){S.p=1;S.play=!!all;if(all)S.hold=2600}if(S.si<0)S.cover=1;else{const t=M.steps[S.si].t,f=t&&t[0]>0&&t[1]>t[0]?t[0]:0;if(f&&!still&&M.steps[S.si].act!=='move'&&sim.frames.length>f&&sim.meta[f].down!==sim.meta[f-1].down){S.fl=0;S.flipT=f;S.pAfter=0;if(S.real)chime(1)}}ui();if(scroll)toCard(S.si)};
+function pick(i,hash){load(i);[...fu.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));cards();ui();toCard(-1,true);if(hash)try{location.hash=METHODS[i].id}catch(e){}}
+fu.onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i,true)};
+$('#tl').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+track.onclick=e=>{if(e.target.closest('a')||getSelection().toString())return;const a=e.target.closest('article');if(a)go(+a.dataset.i,false,false)};
+$('#play').onclick=()=>{if(S.play&&S.all){S.play=false;S.all=false;ui();return}if(S.si<0||S.si>=M.steps.length-1&&S.p>=1)go(0,true);else if(S.p>=1)go(S.si+1,true);else{S.play=S.all=true;ui()}};
+$('#prev').onclick=()=>go(S.si-1);$('#next').onclick=()=>go(S.si+1,S.real);
+$('#real').onclick=e=>{S.real=!S.real;e.currentTarget.setAttribute('aria-pressed',S.real);if(S.real){if(!AU){audio(true);$('#snd').setAttribute('aria-pressed',!!AU)}awake();go(S.si<0?0:S.si,true)}else{S.wait=false;S.play=S.all=false;ui()}};
+$('#heat').onclick=e=>{S.view=S.view==='heat'?'meat':'heat';e.currentTarget.setAttribute('aria-pressed',S.view==='heat');dirty=true};
+$('#snd').onclick=e=>{audio(!AU);e.currentTarget.setAttribute('aria-pressed',!!AU)};
+$('#cook').addEventListener('keydown',key);track.addEventListener('keydown',key);
+function key(e){if(e.target.matches('input'))return;if(e.key==='ArrowRight'){e.preventDefault();go(S.si+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(S.si-1)}}
+let sT=0;track.addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(()=>{if(performance.now()<prog||track.clientWidth>640)return;const x=track.scrollLeft,k=[...track.children].reduce((b,a)=>Math.abs(a.offsetLeft-track.offsetLeft-x)<Math.abs(b.offsetLeft-track.offsetLeft-x)?a:b),i=+k.dataset.i;if(i!==S.si)go(i,false,false)},150)},{passive:true});
+
+/* 主循环 */
+let bar=-9;
+function tick(ts){
+  requestAnimationFrame(tick);if(!last)last=ts;let dt=S.real&&S.play?ts-last:Math.min(ts-last,80);
+  const live=seen&&!document.hidden;if(!live&&!S.real)return void(last=ts);
+  if(!S.play&&!dirty&&sim.done&&(still||ts-last<32))return;last=ts;advance(dt);if(!live)return;
+  if(still&&!S.play&&!dirty)return;dirty=!sim.done||S.si<0&&S.cover<1;draw(ts,dt);
+  const k=S.si<0?S.cover:S.p,v=S.si+k;if(v!==bar){bar=v;$$('#tl button').forEach((b,j)=>{const i=j-1;b.firstChild.style.width=(i<S.si||S.si<0&&i<0?100:i===S.si?k*100:0)+'%'})}
+}
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;dirty=true}).observe(cv);
+// 实时跟做时，切到别的标签页也继续计时、照常响铃；尽量让屏幕常亮
+setInterval(()=>{if(document.hidden&&S.real&&S.play){const n=performance.now();advance(n-last);last=n}},500);
+const awake=()=>{if(S.real&&!document.hidden)navigator.wakeLock?.request('screen').catch(()=>{})};document.addEventListener('visibilitychange',awake);
+let rT=0;const roS=new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(()=>{if(M){layout();place();dirty=true}},60)});roS.observe(cv);
+const retheme=()=>{readTheme();for(const k in TEX){TEX[k].front.key=''}if(M){layout();place()}dirty=true;hotWord();paintAll()};
+function hotWord(){$$('.hot').forEach(e=>e.textContent=C.dark?'颜色越亮越热':'颜色越深越热')}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',retheme);new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- 温度尺 ---------- */
+const X=T=>T<=100?T*.75:75+(T-100)/140*25,Ti=x=>x<=75?x/.75:100+(x-75)/25*140;
+const ROWS=[['肉里发生的变化'],
+ ['肌浆蛋白凝聚，肉由透变浊',40,60,'','[9]'],['肌球蛋白变性，横向收紧',40,60,'','[10]'],['胶原变性，随后收缩',53,63,'','[9]'],['肌动蛋白变性，纵向缩短出汁',66,73,'','[10]'],
+ ['离火与熟度','v'],
+ ['ThermoWorks 离火点',52,52,'52','[2]'],['美国测试厨房离火点',54,57,'54–57','[1]'],['野﨑洋光的目标',65,75,'65–75','[3]'],['日本叫法：レア（rare）',55,65,'55–65','[20]'],['ミディアム（medium）',65,70,'65–70','[20]'],['ウェルダン（well done）',70,80,'70–80','[20]'],
+ ['安全线','v'],
+ ['美国：并静置 3 分钟',63,63,'63','[19]'],['日本：保持 1 分钟',75,75,'75','[18]'],
+ ['香气与焦壳','y'],
+ ['和牛的甜香最明显',78,82,'约 80','[17]'],['水沸腾，表面要先干',99,101,'100','',],['烤香物质种类大增',170,230,'170→230','[15]']];
+let cls='';$('#rows').innerHTML=ROWS.map(r=>{if(r.length<3){cls=r[1]||'';return`<h3>${r[0]}</h3>`}const[n,a,b,t,c]=r,l=X(a),w=Math.max(.9,X(b)-l),R=l+w>78;return`<div class="row ${cls}" data-a="${a}" data-b="${b}" data-n="${n}"><span>${n}${cite(c)}</span><div class="bar"><i style="left:${l}%;width:${w}%"></i>${t?`<em style="${R?`right:${100-l}%`:`left:${l+w}%`}">${t}</em>`:''}</div></div>`}).join('');
+$('#ruler .ax').innerHTML=[0,20,40,60,80,100,170,240].map(t=>`<span class="x${t}" style="left:${X(t)}%">${t}${t===240?' °C':''}</span>`).join('');
+const bandName=T=>T<42?['生的，深红','脂肪从白变得半透明，肌肉还没有明显变化。']:T<50?['还是红的，开始变浊','肌球蛋白开始变性，肉横向收紧。多数横向收缩在 50 °C 前已经完成。[10]']:T<54?['暖红','ThermoWorks 建议日本和牛在 52 °C 离火。[2]']:T<58?['粉红','美国测试厨房给日本和牛的离火区间，脂肪在这时软化、融化。[1]']:T<63?['浅粉','胶原变性、收缩。[9] 到 60 °C，瘦牛肉的加热失重已经有 17–21%。[10]']:T<66?['浅粉转灰','到了美国农业部对整块牛排的最低温度，还要静置 3 分钟。[19]']:T<74?['灰粉','肌动蛋白变性，肉纵向缩短，变韧，汁水大量流失。[10]']:T<84?['灰褐','全熟。通常说和牛的甜香在约 80 °C 最明显，寿喜烧的薄片正好能做到。[17] 厚牛排做到这个温度就太干了。']:T<=101?['灰褐，变干','水在 100 °C 沸腾。表面的水蒸干以前，温度上不去，也不会变褐。']:T<150?['表面开始变黄','表面干了，颜色从浅黄往金黄走。']:T<205?['金黄到深褐','焦壳成形。加热到 170 °C 的牛肉，检出的吡嗪类香气物质只有少数几种。[15]']:['深褐，再高就苦','加热到 230 °C，吡嗪类的种类多得多，更多人觉得香。[15] 再往上容易发黑、发苦。'];
+const tr=$('#tr'),mb=$('#meatbar');let mbT=null;
+function setT(){const x=tr.value/10,T=Math.round(Ti(x)),r=$('#ruler .strip');$('#cur').style.left=x+'%';$('#cur b').textContent=T+' °C';$('#cur b').style.transform=`translateX(${x<6?-10:x>94?-90:-50}%)`;$('#cur').style.height=$('#ruler').offsetHeight-r.offsetTop+'px';
+  $$('#rows .row').forEach(e=>e.classList.toggle('hit',T>=e.dataset.a-(e.dataset.a===e.dataset.b?1:0)&&T<=+e.dataset.b+(e.dataset.a===e.dataset.b?1:0)));const[a,b]=bandName(T);$('#now').innerHTML=`<b>${T} °C，${a}</b><br>${cite(b)}`}
+tr.oninput=setT;
+function meatbar(){const w=mb.clientWidth,h=mb.clientHeight,D=Math.min(2,devicePixelRatio||1),fw=Math.round(w*D),fh=Math.round(h*D);if(!w)return;mb.width=fw;mb.height=fh;const t=marble(fw,fh,w/7.5,h/7.5,{fat:.4,cap:0,seed:19,kx:1,ky:.62}),q=mb.getContext('2d'),im=q.createImageData(fw,fh),d=im.data,n=noise2(77);
+  for(let i=0;i<fw;i++){const T0=Ti((i+.5)/fw*100);for(let j=0;j<fh;j++){const p=j*fw+i,o=p*4,T=clamp(T0+n(i/D*.03,j/D*.05)*(T0>100?9:3.4),0,250),k=(Math.min(T,100)|0)*3,m=t.mask[p]/255*(T>45?.74:1-.26*clamp((T-28)/17,0,1)),g=(t.grain[p]-128)*(1-m)*.13;let R=LEAN[k]+(FATC[k]-LEAN[k])*m+g,G=LEAN[k+1]+(FATC[k+1]-LEAN[k+1])*m+g*.8,B=LEAN[k+2]+(FATC[k+2]-LEAN[k+2])*m+g*.8;if(T>100){const s=clamp((T-100)/26,0,1)*.95,c=crustRGB(Math.pow((T-100)/100,1.7)*(.8+t.grain[p]/255*.42-t.mask[p]/255*.2));R=mix(R,c[0],s);G=mix(G,c[1],s);B=mix(B,c[2],s)}d[o]=R;d[o+1]=G;d[o+2]=B;d[o+3]=255}}q.putImageData(im,0,0)}
+$('#lossbars').innerHTML=[[50,7,11],[60,17,21],[70,29,32],[80,34,40]].map(([t,a,b])=>`<div class="l"><span>${t} °C</span><div><u style="width:${a*2}%"></u><i style="left:${a*2}%;width:${(b-a)*2}%"></i><em style="left:${b*2}%">${a}–${b}%</em></div></div>`).join('');
+
+/* ---------- 选肉 ---------- */
+const fat=$('#fat'),mc=$('#marb');$('#fm').innerHTML=[[23.2,'澳洲和牛样本<br>23%'],[30,''],[49.8,'日本黑毛和牛样本<br>50%']].filter(x=>x[1]).map(([v,t])=>`<span style="left:${(v-5)/50*94+3}%">${t}</span>`).join('');
+let fF=null;
+function marb(){const w=mc.clientWidth,h=mc.clientHeight;if(!w)return;const k=Math.min(1,1100/w),fw=Math.round(w*k),fh=Math.round(h*k);if(!fF||fF.w!==fw||fF.h!==fh){fF=marble(fw,fh,w/9,h/9,{fat:.3,cap:0,seed:52,kx:1,ky:1});fF.F=marble.last}
+  const v=fat.value/100,th=marble.at(fF,v);mc.width=fw;mc.height=fh;const q=mc.getContext('2d'),im=q.createImageData(fw,fh),d=im.data,A=rgb('#b52a3c'),B=rgb('#fbf2e8');for(let p=0,o=0;p<fw*fh;p++,o+=4){const m=smooth(th-.085,th+.085,fF.F[p]),g=(fF.grain[p]-128)*(1-m)*.12;d[o]=mix(A[0],B[0],m)+g;d[o+1]=mix(A[1],B[1],m)+g*.7;d[o+2]=mix(A[2],B[2],m)+g*.7;d[o+3]=255}q.putImageData(im,0,0)}
+function fatText(){const v=+fat.value;$('#fv').textContent=v+'%';$('#ft').innerHTML=cite((v<28?(v<20?'比澳洲和牛的样本（23.2%）还瘦。[14]':'接近澳洲和牛的样本（23.2%）。[14]')+' 可以按普通牛排处理。美国测试厨房对脂肪较少的美国和牛，就用 3.8 cm 的厚切，中心 52 °C 离火。[1]':v<45?'日本黑毛和牛里脊的脂肪近年已超过 30%。[12] 脂肪越多，肉越嫩：嫩度测试的剪切力与脂肪含量明显负相关（r = −0.83）。超过约 28% 后，加热失重也明显变小。[13]':'接近 2025 年一项研究里日本黑毛和牛的样本（49.8%）。[14] 油脂很重，每人 85–113 g 就够，中等熟度让脂肪化开。[1]'))}
+let fR=0;fat.oninput=()=>{fatText();if(!fR)fR=requestAnimationFrame(()=>{fR=0;marb()})};
+const DISH=['牛排','烧肉','寿喜烧','涮锅','整块烤','炖'],CUTS=[['西冷','111110'],['肋眼','111100'],['菲力','110010'],['肩里脊','111101'],['内腿肉','111110']];
+$('#cuttab').innerHTML=`<thead><tr><th scope="col">部位</th>${DISH.map(d=>`<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${CUTS.map(([n,b])=>`<tr><td>${n}</td>${[...b].map((x,i)=>`<td>${x==='1'?`<i role="img" aria-label="推荐${DISH[i]}"></i>`:''}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+/* ---------- 对照与诊断：排队算，算完就画 ---------- */
+const P=AIR,once=(a,b,H=22,p=225)=>[{on:'pan',d:a,pan:p,heat:H,...P},{on:'pan',flip:1,d:b,heat:H,...P}],minute=(T,H=22,p=225)=>{const s=[];for(let t=0;t<T;t+=60)s.push({on:'pan',d:Math.min(60,T-t),heat:H,...P,...(t?{flip:1}:{pan:p})});return s};
+const B2={L:20,W:85,cap:9,fat:.45,T0:4},sum=s=>s.reduce((a,x)=>a+x.d,0);
+const pink=s=>{const[,b]=s.frames.at(-1),m=s.nx>>1;let n=0;for(let j=0;j<s.ny;j++)if(b[j*s.nx+m]<62)n++;return(n*s.L/s.ny).toFixed(1)};
+const EXP=[
+ {h:'同样每面 4 分钟，三种厚度，三种结果',p:'锅温和时间完全一样。1 cm 的早就全熟，2 cm 的中心正好粉红，3 cm 的中心还是生的。菜谱里的分钟数，只对它写的那个厚度有效。',it:[{n:'1 cm',o:{...B2,L:10},s:once(240,240),cap:s=>`静置后中心最高 ${f0(peak(s))} °C`},{n:'2 cm',o:B2,s:once(240,240),cap:s=>`静置后中心最高 ${f0(peak(s))} °C`},{n:'3 cm',o:{...B2,L:30},s:once(240,240),cap:s=>`静置后中心最高 ${f0(peak(s))} °C`}]},
+ {h:'每分钟翻一次，快将近两分钟，粉红区也更厚',p:'两块都做到静置后中心 57 °C。勤翻的那块两边灰带一样窄；只翻一次的，先煎的一面灰带更厚。数学模型也得出勤翻更快，最多约 29%。[8]',it:[{n:'只翻一次',o:B2,s:once(257,238),cap:s=>`8 分 15 秒离火，粉红区 ${pink(s)} mm`},{n:'每 60 秒翻一次',o:B2,s:minute(382),cap:s=>`6 分 22 秒离火，粉红区 ${pink(s)} mm`}]},
+ {h:'先回温，并没有让断面更均匀',p:'两块都每分钟翻一次，做到静置后中心 57 °C。粉红区的厚度几乎一样，冷肉却多了约 85 秒来煎壳。这与 ThermoWorks 冷肉直接下锅的建议一致。[2]',it:[{n:'4 °C 直接下锅',o:B2,s:minute(376,26,218),cap:s=>`6 分 16 秒离火，粉红区 ${pink(s)} mm`},{n:'先回温到 20 °C',o:{...B2,T0:20},s:minute(291,26,218),cap:s=>`4 分 51 秒离火，粉红区 ${pink(s)} mm`}]},
+ {h:'静置时，热从外层走进中心',p:'同一块牛排的温度图，<span class="hot">颜色越深越热</span>。刚离火时，外层和中心差几十度；静置以后，中心升高，外层降下来。',it:[{n:'刚离火',o:B2,s:minute(387,26,218),heat:1,at:387,cap:s=>`中心 ${f0(s.meta[387].c)} °C，离表面 3 mm 处 ${depth(s,387)} °C`},{n:'静置 2 分钟',o:B2,s:minute(387,26,218),heat:1,at:507,cap:s=>`中心 ${f0(s.meta[507].c)} °C，离表面 3 mm 处 ${depth(s,507)} °C`}]}];
+const peak=s=>Math.max(...s.meta.map(m=>m.p)),depth=(s,t)=>{const[a]=s.frames[t],m=s.nx>>1,k=Math.round(3/s.L*s.ny);return f0(Math.max(a[k*s.nx+m],a[(s.ny-1-k)*s.nx+m]))};
+const BAD=[
+ {n:'做对了的样子',o:B2,s:minute(382,28),a:['薄而深的焦壳，两条窄灰带，中间大片粉红。下面四种失手，都是同一块 2 cm 厚的牛排。','','']},
+ {n:'灰白，没有焦壳',o:B2,s:once(330,330,9,95),a:['表面灰白发湿，里面有一圈很厚的灰带。','锅没烧热，或者肉表面是湿的。温度卡在 100 °C 以下，肉在自己的汁水里煮。','锅多热一会儿，肉擦到不反光再下。']},
+ {n:'外面焦黑，里面冰凉',o:B2,s:once(110,100,60,330),a:['壳发黑、发苦，中心还是生肉的深红。','火太猛。表面几分钟就烧过头，热来不及走到中心。','降到中大火，或者改成每分钟翻一次。']},
+ {n:'一边灰，一边红',o:B2,s:once(400,60,20,225),a:['灰带一边厚一边薄，粉红区偏到一侧。','第一面煎太久，第二面太短。','两面时间接近，或者多翻几次。']},
+ {n:'从边灰到心',o:B2,s:once(360,420,21,225),a:['整个断面灰褐，粉红区消失，盘子里一摊油和汁。','中心过了 70 °C，肌动蛋白收缩，把汁水挤出来。[10]','用温度计，提前 3–6 °C 离火。[2]']}];
+$('#lab').innerHTML=EXP.map((e,i)=>`<section class="exp"><h3>${e.h}</h3><p>${cite(e.p)}</p><div class="pair${e.it.length>2?' tri':''}">${e.it.map((t,j)=>`<figure><canvas data-e="${i}" data-j="${j}" role="img" aria-label="${t.n}的断面"></canvas><figcaption><b>${t.n}</b><span id="c${i}${j}">&nbsp;</span></figcaption></figure>`).join('')}</div></section>`).join('');
+$('#fixes').innerHTML=BAD.map((b,i)=>`<article><canvas data-b="${i}" role="img" aria-label="${b.n}"></canvas><div><h3>${b.n}</h3>${b.a.map((t,k)=>t?`<p>${k===1?'<b>原因</b>':k===2&&i?'<b>下次</b>':''}${cite(t)}</p>`:'').join('')}</div></article>`).join('');
+const JOBS=[],DONE=[];
+function slab(c,it,tag){const w=c.clientWidth,L=it.o.L;if(!w||!it.sim||!it.sim.done)return;const big=EXP[0].it.includes(it)&&w<c.closest('.pair').clientWidth*.6?30:0,s=w/85,h=L*s,D=Math.min(2,devicePixelRatio||1),k=Math.min(D,900/w),y=(big?big*s:h)+2;c.width=Math.round(w*D);c.height=Math.round((y+2)*D);const q=c.getContext('2d');q.scale(D,D);
+  const key=[Math.round(w*k),L].join();if(it.key!==key){it.key=key;it.tx=marble(Math.round(w*k),Math.round(h*k),85,L,{fat:.41,cap:9,seed:11,kx:1.15,ky:.5})}
+  const fi=Math.min(it.sim.frames.length-1,it.at??sum(it.s)+300);paintSection(it.tx,it.sim,fi,it.heat?'heat':'meat',C.dark);q.save();frontPath(q,1,y,w-2,h,false);q.clip();if(it.sim.meta[fi].down===0){q.translate(0,2*y-h);q.scale(1,-1)}q.drawImage(it.tx.cv,1,y-h,w-2,h);q.restore();frontPath(q,1,y,w-2,h,false);q.strokeStyle=C.dark?'rgba(255,255,255,.18)':'rgba(60,20,16,.28)';q.lineWidth=1;q.stroke();
+  if(tag)$('#'+tag).textContent=it.cap(it.sim)}
+const ALL=()=>[...$$('#lab canvas').map(c=>[c,EXP[c.dataset.e].it[c.dataset.j],`c${c.dataset.e}${c.dataset.j}`]),...$$('#fixes canvas').map(c=>[c,BAD[c.dataset.b]])];
+function pump(){const j=JOBS[0];if(!j)return;j[1].sim??=makeSim({...j[1].o,segs:[...j[1].s,REST(300)]});j[1].sim.run(10);if(j[1].sim.done){slab(...j);JOBS.shift()}setTimeout(pump,document.hidden?120:4)}
+function paintAll(){ALL().forEach(j=>slab(...j))}
+const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);const j=ALL().find(x=>x[0]===e.target),idle=!JOBS.length;JOBS.push(j);if(idle)pump()}),{rootMargin:'700px'});
+$('#eq').innerHTML=[[75,1],[70,3],[69,4],[68,5],[67,8],[66,11],[65,15]].map(([t,m])=>`<div><span>${t} °C</span><span><i style="width:${m/15*72}%"></i>${m} 分钟</span></div>`).join('');
+
+/* ---------- 参考文献 ---------- */
+const REF=[['烧法的来源',[
+ ["America's Test Kitchen",'How to Cook Wagyu Steaks','https://www.americastestkitchen.com/articles/6886-how-to-cook-wagyu-steaks','日本和牛与美国和牛两套做法'],
+ ['ThermoWorks','Cooking Japanese Wagyu Steaks: Temperature Guide','https://thermoworks.com/blogs/thermoblog/cooking-real-japanese-wagyu','另见同站旧版文章 blog.thermoworks.com/cooking-real-japanese-wagyu-steaks'],
+ ['野﨑洋光（口述），大沼聡子（撰文）','「美味しい和牛ステーキを作る」驚くべき調理法，サライ.jp，2023 年 2 月 23 日；原载《サライ》2022 年 9 月号','https://serai.jp/gourmet/1085271',''],
+ ['松浦達也','焼肉のスペシャリストに聞く！失敗しない部位ごとの美味しい焼き方，テレ東プラス，2022 年 9 月 11 日','https://www.tv-tokyo.co.jp/plus/lifestyle/entry/2022/026519.html',''],
+ ['东京都品川区','すき焼き 関東・関西（饮食资料，Word 文件）','https://www.city.shinagawa.tokyo.jp/ct/doc/fureai157_3.docx',''],
+ ['macaroni','関西風すき焼きの作り方','https://macaro-ni.jp/80673','两人份用量'],
+ ['Precious.jp','【関東風 すき焼き】守り続けられた一子相伝の割り下の味（いし橋）','https://precious.jp/articles/-/3282','']]],
+['肉类科学',[
+ ['Thiffeault J.-L.','The mathematics of burger flipping，Physica D，2022','https://arxiv.org/abs/2206.13900','摘要；29% 与三四次的结论见威斯康星大学麦迪逊分校的介绍 ls.wisc.edu/news/flipping-out'],
+ ['Tornberg E.','Effects of heat on meat proteins，Meat Science 70(3): 493–508，2005','https://doi.org/10.1016/j.meatsci.2004.11.021','摘要'],
+ ['Vaskoska R. 等','Muscle, Ageing and Temperature Influence the Changes in Texture, Cooking Loss and Shrinkage of Cooked Beef，Foods 9(9): 1289，2020','https://doi.org/10.3390/foods9091289','开放全文'],
+ ['King N. J., Whyte R.','Does It Look Cooked? A Review of Factors That Influence Cooked Meat Color，Journal of Food Science 71(4): R31，2006','https://www.mpi.govt.nz/dmsdocument/26006/direct',''],
+ ['Gotoh T. 等','The Japanese Wagyu beef industry: current situation and future prospects，Asian-Australasian Journal of Animal Sciences 31(7): 933–950，2018','https://pmc.ncbi.nlm.nih.gov/articles/PMC6039323/','摘要'],
+ ['Ueda Y. 等','Effects of intramuscular fat deposition on the beef traits of Japanese Black steers (Wagyu)，2007','https://agris.fao.org/search/en/records/65de503b4c5aef494fdb9abb','摘要'],
+ ['日本畜産学会報','日本黑毛和牛与澳洲和牛的肉质比较，96(1): 19–30，2025','https://www.jstage.jst.go.jp/article/chikusan/96/1/96_19/_article/-char/en','摘要'],
+ ['茨城县畜产中心肉用牛研究所','加热温度（170 °C 与 230 °C）对常陆牛香气成分的影响，令和 2 年度研究成果','https://www.pref.ibaraki.jp/nourinsuisan/chikuse/kikaku/kenkyu/kenkyu/seika/documents/r2koukibunseki.pdf',''],
+ ['日本科研费项目 20K15487','和牛香关键成分与生成条件，研究成果报告书','https://kaken.nii.ac.jp/ja/file/KAKENHI-PROJECT-20K15487/20K15487seika.pdf','摘要'],
+ ['The Japan Times','The Best of Japan: Wagyu Special，2024 年 10 月 31 日','https://boj.japantimes.co.jp/wp-content/uploads/2024/10/20241031_WagyuSP.pdf','']]],
+['安全、熟度与选肉',[
+ ['日本厚生劳动省','食肉の加熱条件に関するＱ＆Ａ','https://www.mhlw.go.jp/content/11130500/000365043.pdf',''],
+ ['美国农业部食品安全检验局','Safe Minimum Internal Temperature Chart','https://www.fsis.usda.gov/es/node/3293','针刺嫩化牛肉见 fsis.usda.gov/es/node/4829'],
+ ['サライ.jp × おいしい健康','牛排熟度与内部温度，引自日本食肉消費総合センター','https://serai.jp/save-life/1008344',''],
+ ['JFOODO / J-LEC','Wagyu：部位与推荐做法','https://japan-food.jetro.go.jp/wagyu/us/about/',''],
+ ['松浦達也 / 三菱電機 CLUB ME','『大人の肉ドリル』に学ぶ、“家庭史上最高ステーキ”の焼き方','https://www.mitsubishielectric.co.jp/club-me/food/column/049.html','牛排厚度'],
+ ['东京都町田市保健所','低温調理の注意（みみより情報）','https://www.city.machida.tokyo.jp/iryo/hokenjo/syokuhin/oshirase/tabemonomimiyori01.files/mimi43.pdf','高风险人群'],
+ ['農畜産業振興機構（ALIC）','牛肉的香气与和牛香（综述）','https://www.alic.go.jp/content/001230476.pdf','内酯的椰子、桃子香']]]];
+let rn=0;$('#reflist').innerHTML=REF.map(([h,l])=>`<h3>${h}</h3>`+l.map(([a,t,u,n])=>`<li id="ref-${++rn}"><b>${rn}</b><div>${a}。<a href="${u}">${t}</a>。${n?`<span>${n}。</span>`:''}</div></li>`).join('')).join('');
+
+/* ---------- 启动 ---------- */
+readTheme();
+const h0=location.hash.slice(1),i0=Math.max(0,METHODS.findIndex(m=>m.id===h0));pick(i0);place();
+addEventListener('hashchange',()=>{const i=METHODS.findIndex(m=>m.id===location.hash.slice(1));if(i>=0&&i!==S.mi)pick(i)});
+hotWord();fatText();setT();requestAnimationFrame(tick);
+const lazy=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);if(e.target===mb)meatbar();else marb()}}),{rootMargin:'600px'});lazy.observe(mb);lazy.observe(mc);$$('#lab canvas,#fixes canvas').forEach(c=>io.observe(c));
+// 页面更新后，回到刚才看的烧法、步骤和滑杆位置
+const H=window.claude?.hot;try{H?.snapshot?.(()=>({m:METHODS[S.mi].id,s:S.si,f:fat.value,t:tr.value}));H?.ready?.(d=>{if(!d||!d.m)return;const i=METHODS.findIndex(m=>m.id===d.m);if(i>=0){pick(i);if(d.s>=0){go(d.s,false);S.p=1;S.play=false;S.fl=null}}if(d.f){fat.value=d.f;fatText()}if(d.t){tr.value=d.t;setT()}})}catch(e){}
+let wT=0,wW=innerWidth;addEventListener('resize',()=>{if(innerWidth===wW)return;wW=innerWidth;clearTimeout(wT);wT=setTimeout(()=>{meatbar();fF=null;marb();paintAll();setT()},180)});document.fonts?.ready.then(setT);
+}
+</script>
+</body>
+</html>
